@@ -1,0 +1,51 @@
+name: Refresh channel catalogue
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["server/**", "wrangler.jsonc", "package.json", ".github/workflows/update.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: casa-tv-deploy
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Restore previous successful source data
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .state
+            public/catalog.json
+          key: catalog-${{ github.run_id }}
+          restore-keys: catalog-
+      - run: npm test
+      - run: npm run update
+      - name: Preserve successful source snapshots
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .state
+            public/catalog.json
+          key: catalog-${{ github.run_id }}
+      - name: Publish catalogue for the live server
+        run: |
+          node server/report.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f public/catalog.json
+          git add status/channel-counts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Romanian and Spanish channel catalogue"
+            git pull --rebase origin main
+            git push origin main
+          fi
