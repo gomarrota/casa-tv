@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "romania": 250,
+  "spain": 418,
+  "sources": [
+    {
+      "id": "zilla",
+      "state": "fresh",
+      "count": 130
+    },
+    {
+      "id": "romania",
+      "state": "fresh",
+      "count": 262
+    },
+    {
+      "id": "spain",
+      "state": "fresh",
+      "count": 304
+    }
+  ]
+}
