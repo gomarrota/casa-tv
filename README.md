@@ -1,67 +1,68 @@
 # Casa TV
 
-An Android TV player and an automatically refreshed, Xtream-compatible live-channel server for Romania and Spain.
+Romanian and Spanish live TV with an Xtream-compatible API and hourly catalogue updates.
 
-## Current status
+Server: **https://casa-tv.leolibros955.workers.dev**
 
-The server implementation and Android app source are included. The server is **not deployed** and there are no production login details yet. The included automated tests use synthetic playlists; they do not prove the availability of any live channel. A compiled debug APK, when supplied alongside this project, is for installation testing.
+## Status
 
-## How it works
+The Worker is deployed on Cloudflare's free tier. The hourly GitHub Actions workflow has completed its first successful live refresh. The initial catalogue contains 250 Romanian and 418 Spanish channel identities. Counts and availability change; entries have not all been playback-tested.
 
-1. A GitHub Actions job runs hourly, at 17 minutes past the hour. Scheduled jobs can be delayed by GitHub. It commits a small daily channel-count report so the repository records real maintenance activity; GitHub can otherwise disable schedules after 60 days of repository inactivity.
-2. The updater reads IPTV-Scraper-Zilla's mixed playlist plus iptv-org's Romania and Spain country lists.
-3. It filters by country metadata, channel IDs, and a small set of explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain; it does not select all Spanish-language channels worldwide.
-4. It deduplicates entries with the same identity, preserves stable numeric stream IDs, and keeps alternative URLs. Failed sources retain their last successful snapshot when available.
-5. Cloudflare Workers serves an authenticated Xtream-compatible API. The Android app plays the upstream video directly. Compatible external players can use direct URLs or the server's playback redirects.
-6. Casa TV refreshes the channel catalogue every 15 minutes while open and when launched. The server's hourly update runs even when the TV is off. Saved channel lists, login details, and stream URLs are encrypted with an Android Keystore key; favourites survive URL changes when the channel identity remains stable.
+The Android TV test APK was built and its signature verified. It supports Android 6.0 or later, pending testing on the target box. The APK and complete Android source package were supplied separately. This repository contains the server and catalogue automation.
 
-No video is recorded, stored, transcoded, or relayed. This is a live-TV subset of the Xtream interface, not the original Xtream Codes panel. It supplies no paid-channel entitlement, EPG schedule, catch-up, VOD, or series library. Channel availability, codecs, geographic restrictions, upstream terms, and authorization still apply. Use sources that permit your intended use. The advertised connection count is informational; this version does not enforce concurrent viewing limits.
+## Xtream login
 
-## Free hosting setup
+Use the server URL above without `/player_api.php`. The username and password are chosen privately by the owner and stored as **Secret** runtime variables on the `casa-tv` Worker:
 
-You need your own GitHub and Cloudflare accounts. Use a public GitHub repository for free standard GitHub Actions runner compute. Never commit login credentials, API tokens, private source URLs, or generated state. Public source files remain public. Cloudflare Workers' free tier has daily request and CPU limits; stay within the free tier and do not enable paid services. There is no guarantee of permanent free quotas or uninterrupted third-party streams.
+- `XTREAM_USERNAME`
+- `XTREAM_PASSWORD`
 
-1. Create a GitHub repository and upload the project files. Leave `.state`, `public/catalog.json`, build caches, `.dev.vars`, and credentials out, as specified by `.gitignore`.
-2. In Cloudflare, create an API token using the **Edit Cloudflare Workers** template, scoped to the intended account. Add it as the GitHub Actions secret `CLOUDFLARE_API_TOKEN`. Add the Cloudflare account ID as `CLOUDFLARE_ACCOUNT_ID`.
-3. Run **Refresh channels and deploy server** manually under GitHub Actions. Its first deployment creates the `casa-tv` Worker and catalogue. If that Worker name is already in use in your account, change `name` in `wrangler.jsonc` before deploying.
-4. In the Worker's settings, add **encrypted secrets** named `XTREAM_USERNAME` and `XTREAM_PASSWORD`. Choose a unique username and a long random password. Never use your Cloudflare or GitHub account password for these. The API remains unavailable until both secrets exist.
-5. Use the resulting HTTPS `workers.dev` address as your server URL. In Casa TV, choose **Server login** and enter this address, the username, and the password. Do not include `/player_api.php` in the address.
-6. For another Xtream player, choose Xtream login and use the same three values. Select HLS / `m3u8` playback if offered. TS-only players and sources needing special headers may not work. The custom Casa TV app supports the common User-Agent, Referer, and Origin header extensions included by this server.
+Both variables must be present for authenticated API requests to work. Use a separate, strong password for this service. Credentials are never committed here. This setup has one configured viewer account.
 
-Cloudflare provider logs and third-party players may expose URLs containing Xtream credentials. Worker observability is disabled in this configuration. Treat the login details as private. This version has one configured viewer account; it is intended for a small personal setup.
+## Automatic updates
 
-## Android box installation
+`.github/workflows/update.yml` runs hourly at 17 minutes past the hour (UTC), and can be run manually from GitHub Actions. GitHub may delay scheduled jobs. No paid services or Cloudflare deployment token are required for catalogue refreshes.
 
-The app supports Android 6.0 (API 23) or later, pending testing on your box. It includes both normal Android and Android TV launcher categories so it can appear on generic Android boxes as well as Android TV launchers.
+The updater reads IPTV-Scraper-Zilla's mixed playlist plus iptv-org's Romania and Spain country lists. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
 
-Transfer the APK to your box using a USB drive or your usual file-transfer app. Open it with the box's file manager and follow Android's installation prompts. Allow installation only for that file manager if Android requests it. No Google Play subscription is needed.
+Entries with the same identity share a stable numeric stream ID and retain alternative URLs. Failed sources keep their last successful snapshot when available. If every source fails, the workflow leaves the previous published catalogue in place.
 
-Remote controls: arrows to browse, OK to play, hold OK or Menu to toggle a favourite, Back to return from playback. Search, country filters, refresh, and server login are reachable by remote. Playback tries the next stored alternative when ExoPlayer reports a failure. A source may still buffer or remain unreachable.
+The workflow publishes `public/catalog.json` and `status/channel-counts.json`. The Worker reads the public catalogue and caches it briefly. Catalogue updates require no code redeployment. The public catalogue contains upstream public stream links; the private Xtream password is not part of it. The Worker itself requires authentication before returning playlists or playback redirects.
+
+Source-code changes to `server/worker.mjs` need a separate Worker deployment, through Cloudflare's code editor or Wrangler. Code deployment and channel-list updates are separate operations. Application invocation logs are disabled to avoid retaining credential-bearing Xtream request URLs.
+
+## Playback and limits
+
+The app streams video directly from upstream providers. The server stores links and metadata; it does not record, relay, or transcode video. This is a live-TV subset of the Xtream interface, not the original Xtream Codes panel. It supplies no paid-channel entitlement, EPG schedule, catch-up, VOD, or series library.
+
+Channel availability, device codecs, geographical restrictions, source permissions, and upstream outages still apply. Use sources that permit the intended use. The advertised connection count is informational and is not enforced by this version. Third-party players may expose URLs containing Xtream credentials.
+
+Stay within GitHub and Cloudflare's free quotas. The selected Worker plan currently provides 100,000 requests per day. There is no guarantee of permanent free quotas or uninterrupted third-party streams.
+
+## Android TV test app
+
+Enter the server URL and your private Xtream username/password under **Server login**. Use arrows to browse, OK to play, hold OK or Menu to toggle a favourite, and Back to return from playback. Search, country filters, refresh, and server login are reachable by remote.
+
+The app refreshes its catalogue at launch and every 15 minutes while open. Its saved catalogue and login details are encrypted with an Android Keystore key. Favourites remain attached to stable channel identities when stream URLs change. Playback tries the next stored alternative when ExoPlayer reports a failure. A source may still buffer or remain unreachable.
+
+Another Xtream-compatible Android TV player can use the same three login values. Select HLS / `m3u8` playback if offered. TS-only players and sources needing special headers may not work. The custom Casa TV app supports the common User-Agent, Referer, and Origin header extensions included by this server.
 
 ## Development
 
-Node.js 22+ is required for the updater and server tests. There are no npm dependencies for those components.
+Node.js 22+ is required for the updater and tests. They have no npm dependencies.
 
 ```text
 npm test
 npm run update
 ```
 
-For a local API, set `XTREAM_USERNAME` and `XTREAM_PASSWORD` in the environment, then run `npm run dev`. The default binds only to `127.0.0.1:8787`. Set `HOST` explicitly if you need LAN access. Use HTTPS for the hosted server. Cleartext support in the Android app exists for local development and legacy video sources.
+For a local API, set `XTREAM_USERNAME` and `XTREAM_PASSWORD`, then run `npm run dev`. The default binds only to `127.0.0.1:8787`. Set `HOST` explicitly for LAN use. Use HTTPS for the hosted server.
 
-Build the Android app using JDK 17+ (JDK 25 is also supported by the selected Gradle version), Android SDK 37, build-tools 36.0.0, and Gradle 9.6.0. Open the project in an Android-capable IDE, or run:
-
-```text
-gradlew.bat :app:assembleDebug :app:lintDebug
-```
-
-Dependencies: Android Gradle Plugin 9.4.0 and AndroidX Media3 1.11.1. Dependencies are resolved from Google Maven and Maven Central. Use your own release signing key before distributing a production APK. Keep it private and backed up to preserve the ability to ship updates.
+The Android source package uses Gradle 9.6.0, Android Gradle Plugin 9.4.0, Android SDK 37, build-tools 36.0.0, and AndroidX Media3 1.11.1. Use a private, backed-up release signing key before distributing a production APK. The supplied APK is a debug test build, not a Play Store release.
 
 ## API endpoints
 
 `/player_api.php` uses `username`, `password`, and optional `action` query parameters. Supported actions: `get_live_categories`, `get_live_streams` (optional `category_id`), `get_short_epg`, and `get_simple_data_table`. Empty VOD and series categories are returned for compatibility. `/get.php` exports an authenticated M3U playlist. `/xmltv.php` returns an empty XMLTV file. `/live/USERNAME/PASSWORD/STREAM_ID.m3u8` redirects to the current upstream stream.
-
-The raw catalogue asset is not public; all asset requests pass through the authentication handler. The API does not expose a credential-management panel or a public endpoint for editing sources.
 
 ## Sources and documentation
 

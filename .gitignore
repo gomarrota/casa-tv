@@ -1,5 +1,4 @@
 .state/
-public/catalog.json
 .dev.vars
 .gradle/
 .gradle-home/
