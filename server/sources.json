@@ -1,0 +1,7 @@
+{
+  "sources": [
+    { "id": "zilla", "url": "https://raw.githubusercontent.com/abusaeeidx/IPTV-Scraper-Zilla/main/combined-playlist.m3u" },
+    { "id": "romania", "url": "https://iptv-org.github.io/iptv/countries/ro.m3u", "country": "RO" },
+    { "id": "spain", "url": "https://iptv-org.github.io/iptv/countries/es.m3u", "country": "ES" }
+  ]
+}
