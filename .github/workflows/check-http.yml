@@ -1,0 +1,13 @@
+name: Check public HTTP endpoint
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect HTTP without following redirects
+        run: curl --silent --show-error --max-time 25 --dump-header - --output /dev/null http://casa-tv.leolibros955.workers.dev/
+      - name: Inspect HTTPS
+        run: curl --silent --show-error --max-time 25 --dump-header - --output /dev/null https://casa-tv.leolibros955.workers.dev/
