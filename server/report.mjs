@@ -3,6 +3,9 @@ const catalog = JSON.parse(await readFile('public/catalog.json', 'utf8'));
 const report = { date: new Date().toISOString().slice(0, 10),
   romania: catalog.channels.filter(c => c.country === 'RO').length,
   spain: catalog.channels.filter(c => c.country === 'ES').length,
-  sources: catalog.sources };
+  sources: catalog.sources, selection: catalog.selection };
 await mkdir('status', { recursive: true });
 await writeFile('status/channel-counts.json', JSON.stringify(report, null, 2) + '\n');
+for (const [country, selection] of Object.entries(catalog.selection?.byCountry || {})) {
+  console.log(`${country}: ${selection.available}/${selection.requested} requested channels; missing: ${selection.missing.join(', ') || 'none'}`);
+}

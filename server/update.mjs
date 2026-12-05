@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseM3u, makeCatalog } from './playlist.mjs';
+import { selectCatalog } from './selection.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async path => { try { return JSON.parse(await readFile(path, 'utf8')); } catch { return null; } };
@@ -56,7 +57,7 @@ export async function refresh({ base = root, fetcher = fetch, config } = {}) {
   if (!freshCount) throw new Error('No source could be refreshed; keeping the previous catalogue');
   const path = resolve(base, 'public/catalog.json');
   const previous = await readJson(path);
-  const catalog = makeCatalog(Object.values(next).flatMap(s => s.entries), previous);
+  const catalog = selectCatalog(makeCatalog(Object.values(next).flatMap(s => s.entries), previous), previous);
   if (!catalog.channels.length) throw new Error('No matching channels; previous catalogue preserved');
   catalog.sources = reports;
   await atomicJson(cachePath, next);
