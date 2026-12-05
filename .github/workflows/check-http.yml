@@ -7,7 +7,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect HTTP without following redirects
-        run: curl --silent --show-error --max-time 25 --dump-header - --output /dev/null http://casa-tv.leolibros955.workers.dev/
-      - name: Inspect HTTPS
-        run: curl --silent --show-error --max-time 25 --dump-header - --output /dev/null https://casa-tv.leolibros955.workers.dev/
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify HTTP and HTTPS without following redirects
+        run: node server/probe.mjs
