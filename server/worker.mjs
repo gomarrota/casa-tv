@@ -36,7 +36,7 @@ async function equalSecret(a, b) {
   return diff === 0;
 }
 
-export async function handle(request, env) {
+async function handleRequest(request, env) {
   const url = new URL(request.url);
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Method not allowed' }, 405);
   if (url.pathname === '/') return json({ service: 'Casa TV', api: 'Xtream-compatible live TV API' });
@@ -89,6 +89,23 @@ export async function handle(request, env) {
   if (action === 'get_short_epg' || action === 'get_simple_data_table') return json({ epg_listings: [] });
   if (['get_vod_categories', 'get_vod_streams', 'get_series_categories', 'get_series'].includes(action)) return json([]);
   return json({ error: 'Unsupported action' }, 400);
+}
+
+// Web players call the API from their own origin. Keep authentication in the
+// handler; CORS only makes its existing responses readable by those players.
+export async function handle(request, env) {
+  const response = request.method === 'OPTIONS'
+    ? new Response(null, { status: 204 })
+    : await handleRequest(request, env);
+  const headers = new Headers(response.headers);
+  headers.set('Access-Control-Allow-Origin', '*');
+  headers.set('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+  headers.set('Access-Control-Allow-Headers', 'Accept, Content-Type');
+  headers.set('Cache-Control', 'no-store');
+  if (response.status === 405) headers.set('Allow', 'GET, HEAD, OPTIONS');
+  return new Response(request.method === 'HEAD' ? null : response.body, {
+    status: response.status, statusText: response.statusText, headers
+  });
 }
 
 export default { fetch: handle };
