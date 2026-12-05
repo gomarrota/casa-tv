@@ -4,6 +4,10 @@ Romanian and Spanish live TV with an Xtream-compatible API and hourly catalogue 
 
 Server: **https://casa-tv.leolibros955.workers.dev**
 
+HTTP endpoint for native players: **http://casa-tv.leolibros955.workers.dev** (port 80). An external curl probe returned HTTP 200 without a redirect on 2026-12-05. The API preserves the requested scheme in account metadata and exported playback links. HTTP sends login details without encryption; prefer HTTPS when the player supports it.
+
+Browsers force HTTPS on all `.dev` domains through HSTS preloading. An HTTP-only web player therefore needs a separate hostname outside such a preloaded domain. The API permits cross-origin GET/HEAD requests and OPTIONS preflights, but this does not remove browser mixed-content restrictions or add CORS support to upstream video servers. Login and catalogue access are separate from successful video playback.
+
 ## Status
 
 The Worker is deployed on Cloudflare's free tier. The hourly GitHub Actions workflow has completed its first successful live refresh. The initial catalogue contains 250 Romanian and 418 Spanish channel identities. Counts and availability change; entries have not all been playback-tested.
