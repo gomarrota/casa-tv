@@ -2,6 +2,8 @@
   "name": "casa-tv",
   "main": "server/worker.mjs",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "telecasa.us.ci", "custom_domain": true }],
   "vars": { "CATALOG_URL": "https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json" },
   "observability": { "enabled": false }
 }

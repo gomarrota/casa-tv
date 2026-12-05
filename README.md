@@ -2,7 +2,9 @@
 
 Romanian and Spanish live TV with an Xtream-compatible API and hourly catalogue updates.
 
-Server: **https://casa-tv.leolibros955.workers.dev**
+HTTP server for compatible players: **http://telecasa.us.ci** (port 80).
+
+The domain was registered on DNSHE on 2026-12-06 and connected to the Cloudflare Worker. Cloudflare confirms active DNS. An [external network check](https://github.com/gomarrota/casa-tv/actions/runs/47583100209) passed for HTTP and HTTPS on 2026-12-06: direct HTTP 200 without redirects, authenticated API enforcement, and web-player CORS preflight. HTTPS is also available at **https://telecasa.us.ci** and **https://casa-tv.leolibros955.workers.dev**. A live authenticated check on the new HTTPS hostname returned an active account and 668 channels (250 Romanian, 418 Spanish). These checks do not confirm individual video playback.
 
 HTTP endpoint for native players: **http://casa-tv.leolibros955.workers.dev** (port 80). An external curl probe returned HTTP 200 without a redirect on 2026-12-05. The API preserves the requested scheme in account metadata and exported playback links. HTTP sends login details without encryption; prefer HTTPS when the player supports it.
 
@@ -24,6 +26,8 @@ Use the server URL above without `/player_api.php`. The username and password ar
 Both variables must be present for authenticated API requests to work. Use a separate, strong password for this service. Credentials are never committed here. This setup has one configured viewer account.
 
 ## Automatic updates
+
+Domain renewal is separate from catalogue refreshes. `.github/workflows/renew.yml` checks `telecasa.us.ci` weekly when the repository variable `DNSHE_RENEWAL_ENABLED` is `true`. It needs `DNSHE_API_KEY` and `DNSHE_API_SECRET` in GitHub Actions secrets. Do not put credentials in this repository. The renewal remains disabled until those credentials and the variable are configured. The script verifies the exact domain and domain ID, renews active domains only in the normal free renewal window, avoids expired/redemption states, and checks that the provider confirms zero cost and a later expiry. Initial expiry is 2027-12-06; registration is annual with free renewals, rather than a guarantee of perpetual ownership.
 
 `.github/workflows/update.yml` runs hourly at 17 minutes past the hour (UTC), and can be run manually from GitHub Actions. GitHub may delay scheduled jobs. No paid services or Cloudflare deployment token are required for catalogue refreshes.
 
