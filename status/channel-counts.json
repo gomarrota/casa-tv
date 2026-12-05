@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
-  "romania": 250,
-  "spain": 418,
+  "romania": 38,
+  "spain": 19,
   "sources": [
     {
       "id": "zilla",
@@ -18,5 +18,46 @@
       "state": "fresh",
       "count": 304
     }
-  ]
+  ],
+  "selection": {
+    "requested": 80,
+    "available": 57,
+    "byCountry": {
+      "RO": {
+        "requested": 40,
+        "available": 38,
+        "missing": [
+          "Pro Cinema",
+          "Film Mania"
+        ]
+      },
+      "ES": {
+        "requested": 40,
+        "available": 19,
+        "missing": [
+          "Antena 3",
+          "Telecinco",
+          "Cuatro",
+          "laSexta",
+          "FDF",
+          "Neox",
+          "Energy",
+          "Atreseries",
+          "Veo 7",
+          "Be Mad",
+          "DKISS",
+          "Divinity",
+          "TEN",
+          "Aragón TV",
+          "Canal Sur",
+          "TVG",
+          "TPA",
+          "Canal Extremadura TV",
+          "DAZN LaLiga",
+          "LaLiga TV por M+",
+          "Movistar Plus+"
+        ]
+      }
+    }
+  }
 }
