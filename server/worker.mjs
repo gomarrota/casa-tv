@@ -3,6 +3,31 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const categories = [{ category_id: '1', category_name: 'Romania', parent_id: 0 },
   { category_id: '2', category_name: 'Spain', parent_id: 0 }];
 
+let lastCatalog = null;
+let nextRefresh = 0;
+async function loadCatalog(env, origin) {
+  if (env.ASSETS) {
+    const asset = await env.ASSETS.fetch(new Request(new URL('/catalog.json', origin)));
+    if (!asset.ok) throw new Error('Catalogue unavailable');
+    return asset.json();
+  }
+  if (lastCatalog && Date.now() < nextRefresh) return lastCatalog;
+  try {
+    const response = await fetch(env.CATALOG_URL || 'https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json', {
+      signal: AbortSignal.timeout(15000), cf: { cacheTtl: 120, cacheEverything: true }
+    });
+    if (!response.ok) throw new Error('Catalogue unavailable');
+    const catalog = await response.json();
+    if (catalog.version !== 1 || !Array.isArray(catalog.channels) || !catalog.channels.length) throw new Error('Invalid catalogue');
+    lastCatalog = catalog;
+    nextRefresh = Date.now() + 120000;
+    return catalog;
+  } catch (error) {
+    if (lastCatalog) { nextRefresh = Date.now() + 30000; return lastCatalog; }
+    throw error;
+  }
+}
+
 async function equalSecret(a, b) {
   const encoder = new TextEncoder();
   const [aa, bb] = await Promise.all([a, b].map(x => crypto.subtle.digest('SHA-256', encoder.encode(x))));
@@ -23,9 +48,9 @@ export async function handle(request, env) {
   if (!userOK || !passOK) return json({ user_info: { auth: 0, status: 'Disabled' } }, 401);
   // Every path, including the static catalogue, passes authentication. Credentials are secrets, never bundled assets.
   if (!['/player_api.php', '/get.php', '/xmltv.php'].includes(url.pathname) && !route) return json({ error: 'Not found' }, 404);
-  const asset = await env.ASSETS.fetch(new Request(new URL('/catalog.json', url)));
-  if (!asset.ok) return json({ error: 'No channel catalogue available yet' }, 503);
-  const catalog = await asset.json();
+  let catalog;
+  try { catalog = await loadCatalog(env, url); }
+  catch { return json({ error: 'No channel catalogue available yet' }, 503); }
   const channels = catalog.channels || [];
   if (route) {
     const channel = channels.find(c => c.id === Number(route[3]));
