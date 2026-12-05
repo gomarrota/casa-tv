@@ -83,3 +83,35 @@ test('Xtream account, categories, filtering, redirect and M3U export agree', asy
   assert.match(exported, /group-title="Romania"/);
   assert.match(exported, new RegExp(`${streams[0].stream_id}\\.m3u8`));
 });
+
+test('HTTP login and playlist preserve HTTP with port 80, without a TLS redirect', async () => {
+  const httpRequest = path => new Request(`http://casa.example${path}?username=viewer&password=test-only-password`);
+  const login = await handle(httpRequest('/player_api.php'), env);
+  assert.equal(login.status, 200);
+  assert.equal(login.headers.get('Location'), null);
+  const account = await login.json();
+  assert.equal(account.user_info.auth, 1);
+  assert.equal(account.server_info.server_protocol, 'http');
+  assert.equal(account.server_info.port, '80');
+  const exported = await (await handle(httpRequest('/get.php'), env)).text();
+  assert.match(exported, /http:\/\/casa\.example\/live\//);
+  assert.doesNotMatch(exported, /https:\/\/casa\.example/);
+});
+
+test('web player preflight and API errors have CORS without bypassing authentication', async () => {
+  const preflight = await handle(new Request('http://casa.example/player_api.php', {
+    method: 'OPTIONS', headers: { Origin: 'http://watch.web4player.com', 'Access-Control-Request-Method': 'GET' }
+  }), env);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), '*');
+  assert.match(preflight.headers.get('Access-Control-Allow-Methods'), /GET/);
+  const denied = await handle(new Request('http://casa.example/player_api.php'), env);
+  assert.equal(denied.status, 401);
+  assert.equal(denied.headers.get('Access-Control-Allow-Origin'), '*');
+  const success = await handle(request('/player_api.php'), env);
+  assert.equal(success.status, 200);
+  assert.equal(success.headers.get('Access-Control-Allow-Origin'), '*');
+  const head = await handle(new Request(request('/player_api.php'), { method: 'HEAD' }), env);
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+});
