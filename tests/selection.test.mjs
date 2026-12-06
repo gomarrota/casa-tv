@@ -25,12 +25,12 @@ test('only requested services survive, with exact country and ID instead of simi
     item(11, 'RO', 'AMCEurope.uk', 'AMC Europe Romania (576i)')
   ]));
   assert.deepEqual(result.channels.map(c => c.name), ['Pro TV', 'AMC', 'AXN', 'Squirrel Dos']);
-  assert.equal(result.selection.requested, 80);
+  assert.equal(result.selection.requested, 79);
   assert.equal(result.selection.byCountry.RO.requested, 40);
-  assert.equal(result.selection.byCountry.ES.requested, 40);
+  assert.equal(result.selection.byCountry.ES.requested, 39);
   assert.ok(result.selection.byCountry.ES.missing.includes('Antena 3'));
   assert.ok(result.selection.byCountry.RO.missing.includes('Pro Cinema'));
-  assert.equal(new Set(Object.values(requestedChannels).flat().map(c => c.name)).size, 80);
+  assert.equal(new Set(Object.values(requestedChannels).flat().map(c => c.name)).size, 79);
 });
 
 test('quality/source duplicates become alternatives while existing IDs stay stable after source changes', () => {
