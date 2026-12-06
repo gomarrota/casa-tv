@@ -60,6 +60,11 @@ export function parseM3u(text, source, channelCountries = {}) {
       try { url = new URL(address); } catch { pending = undefined; continue; }
       if (country && pending.name && ['http:', 'https:'].includes(url.protocol)) {
         const tvgId = (pending.attrs['tvg-id'] || '').split('@')[0];
+        // This entry is mislabeled in a source list. PRO TV News is a separate service.
+        if (tvgId.toLowerCase() === 'protv.ro' && url.pathname.includes('/cme-ro-voyo-news/')) {
+          pending = undefined;
+          continue;
+        }
         const identity = tvgId || cleanName(pending.name);
         entries.push({ key: `${country}:${identity}`, tvgId, country, name: pending.name,
           logo: /^https?:\/\//i.test(pending.attrs['tvg-logo'] || '') ? pending.attrs['tvg-logo'] : '',

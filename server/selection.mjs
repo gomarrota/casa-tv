@@ -141,6 +141,8 @@ export function publishBackups(catalog) {
     channels.push(channel);
     const primary = new URL(channel.streams[0].url);
     const candidates = channel.streams.slice(1).filter(stream => {
+      // This feed passed the media probe but repeatedly stalled in Blink.
+      if (channel.name === 'Clan' && stream.url === 'https://stream.ads.ottera.tv/playlist.m3u8?network_id=15620') return false;
       if (!stream.health?.browserCompatible) return false;
       const url = new URL(stream.url);
       return url.host !== primary.host || url.pathname !== primary.pathname;
