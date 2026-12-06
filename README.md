@@ -31,11 +31,11 @@ Domain renewal is separate from catalogue refreshes. `.github/workflows/renew.ym
 
 `.github/workflows/update.yml` runs hourly at 17 minutes past the hour (UTC), and can be run manually from GitHub Actions. GitHub may delay scheduled jobs. No paid services or Cloudflare deployment token are required for catalogue refreshes.
 
-The updater reads IPTV-Scraper-Zilla's mixed playlist, iptv-org's Romania and Spain country lists, TDTChannels, Free-TV country lists and the additional Romanian audio playlist configured in sources.json. It also checks dearbulut/IPTV Nexus, DuckKota, hmlendea, toporan, Teleonline and dmandache. Nexus country API responses supply every listed alternative for each requested service. Each candidate passes Casa TV’s own media and browser CORS checks before it can become a new backup. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
+The updater reads IPTV-Scraper-Zilla's mixed playlist, iptv-org's Romania and Spain country lists, TDTChannels, Free-TV country lists and the additional Romanian audio playlist configured in sources.json. It also checks dearbulut/IPTV Nexus, DuckKota, hmlendea, toporan, Teleonline and dmandache. Nexus country API responses supply every listed alternative for each requested service. Casa TV checks candidate media and browser CORS support and records the result. Unverified and native-player alternatives can be published for the owner to review. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
 
 [server/selection.mjs](server/selection.mjs) contains the owner's exact channel selection and known service aliases. The selection is applied on every refresh, including cached source data. Quality/source duplicates become alternative streams for one displayed channel. Regional, international, English-language, and numbered sister services are not used as substitutes for a missing requested service. A requested service that later appears in a source is included automatically when its identity matches. The missing list describes catalogue availability, not a successful playback test.
 
-Each hourly update also checks HLS manifests and a small media-fragment sample, then puts streams passing Blink-origin CORS checks first. Definite 404/410, invalid media and unsupported DRM links are removed; 403 and network failures remain flagged because a remote runner cannot determine whether a stream works in the viewer's region. [status/stream-audit.json](status/stream-audit.json) records the checks; `playback` in the counts report distinguishes unavailable, unverified and native-only services. A sample is not a decoder test. TDTChannels' published official HLS links provide additional Spanish alternatives. The API gives third-party players stable Casa TV `.m3u8` playback URLs while the custom Android app keeps access to the stream alternatives and required headers.
+Each hourly update also checks HLS manifests and a small media-fragment sample, then puts streams passing Blink-origin CORS checks first. Definite 400/401/404/410, invalid media and unsupported DRM links are removed; 403 and network failures remain flagged because a remote runner cannot determine whether a stream works in the viewer's region. [status/stream-audit.json](status/stream-audit.json) records the checks; `playback` in the counts report distinguishes unavailable, unverified and native-only services. A sample is not a decoder test. TDTChannels' published official HLS links provide additional Spanish alternatives. The API gives third-party players stable Casa TV `.m3u8` playback URLs while the custom Android app keeps access to the stream alternatives and required headers.
 
 Entries with the same identity share a stable numeric stream ID and retain alternative URLs. Failed sources keep their last successful snapshot when available. If every source fails, the workflow leaves the previous published catalogue in place.
 
@@ -53,9 +53,9 @@ Stay within GitHub and Cloudflare's free quotas. The selected Worker plan curren
 
 ## Backup feeds in Xtream players
 
-Channels with a second distinct feed that passes the HLS media and browser CORS checks have an adjacent **(Backup)** entry in the same country. Select that entry if the main feed fails. Both feeds are checked during the hourly refresh. The status report lists services with and without a checked backup. A second source is available for only some channels. Playback still depends on the viewer's location, browser and upstream server.
+Channels with a second distinct source have an adjacent **(Backup)** entry in the same country. Select that entry if the main feed fails. Hourly checks rank media and browser CORS checks first. The status report labels unverified alternatives and those requiring a native player, and lists channels that still have no second source. Playback depends on the viewer’s location, browser and upstream server.
 
-The selected Spanish services exclude Televisión Canaria, TV3, TVG and Canal Extremadura TV. Clan is included. Antena 3, laSexta, Nova, Mega and Neox remain in the requested selection and appear when a source supplies a usable feed.
+The selected Spanish services exclude Televisión Canaria, TV3, TVG and Canal Extremadura TV. Clan is included. Antena 3, laSexta, Nova, Mega and Neox remain in the requested selection and are included through official Atresplayer live discovery. Casa TV resolves the current HLS URL when an authenticated player opens the channel, including a separate legacy-HLS backup option. The broadcaster’s regional and access restrictions still apply. The discovery sequence is also supported by Streamlink’s maintained Atresplayer plugin.
 
 ## Android TV test app
 
@@ -89,6 +89,7 @@ The Android source package uses Gradle 9.6.0, Android Gradle Plugin 9.4.0, Andro
 - https://github.com/LaQuay/TDTChannels
 - https://github.com/Free-TV/IPTV
 - https://github.com/dacian123CH/romanian-iptv
+- https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/atresplayer.py
 - https://github.com/dearbulut/iptv
 - https://github.com/DuckKota/iptv
 - https://github.com/hmlendea/iptv-playlist
