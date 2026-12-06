@@ -1,3 +1,4 @@
+import { parseAtres } from '../server/atres.mjs';
 import { parseNexus } from '../server/nexus.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -81,4 +82,18 @@ test('the channel API imports all alternatives with country identity and require
   assert.equal(entries[1].headers.Referer, 'https://tv.example/');
   assert.equal(entries[1].headers['User-Agent'], 'Example UA');
   assert.throws(() => parseNexus('{}', { country: 'ES' }), /Invalid channel API/);
+});
+
+test('official live discovery imports HLS alternatives and excludes errors and unsupported formats', async () => {
+  const text = JSON.stringify({ itemRows: [{ link: { url: '/directos/antena3/', href: 'https://api.atresplayer.com/page' } }] });
+  const result = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async url =>
+    Response.json(url.endsWith('/page') ? { urlVideo: 'https://api.atresplayer.com/video' } : { sourcesLive: [
+      { type: 'application/vnd.apple.mpegurl', src: 'https://cdn.example/main.m3u8' },
+      { type: 'application/hls+legacy', src: 'https://cdn.example/legacy.m3u8' },
+      { type: 'application/dash+xml', src: 'https://cdn.example/main.mpd' }
+    ] }));
+  assert.equal(result.length, 2);
+  assert.equal(result[0].tvgId, 'Antena3.es');
+  const unavailable = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async () => Response.json({ error: 'required_registered' }));
+  assert.equal(unavailable.length, 0);
 });
