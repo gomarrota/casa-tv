@@ -65,8 +65,10 @@ export function parseM3u(text, source, channelCountries = {}) {
           pending = undefined;
           continue;
         }
-        const identity = tvgId || cleanName(pending.name);
-        entries.push({ key: `${country}:${identity}`, tvgId, country, name: pending.name,
+        const name = pending.name.replace(/^(RO|ES)\s*[:|]\s*/i,
+          (prefix, tag) => tag.toUpperCase() === country ? '' : prefix);
+        const identity = tvgId || cleanName(name);
+        entries.push({ key: `${country}:${identity}`, tvgId, country, name,
           logo: /^https?:\/\//i.test(pending.attrs['tvg-logo'] || '') ? pending.attrs['tvg-logo'] : '',
           url: url.href, headers: pending.headers, source: source.id });
       }
