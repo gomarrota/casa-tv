@@ -87,13 +87,14 @@ test('the channel API imports all alternatives with country identity and require
 test('official live discovery imports HLS alternatives and excludes errors and unsupported formats', async () => {
   const text = JSON.stringify({ itemRows: [{ link: { url: '/directos/antena3/', href: 'https://api.atresplayer.com/page' } }] });
   const result = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async url =>
-    Response.json(url.endsWith('/page') ? { urlVideo: 'https://api.atresplayer.com/video' } : { sourcesLive: [
+    Response.json(url.endsWith('/page') ? { urlVideo: 'https://api.atresplayer.com/player/v1/live/5a6a165a7ed1a834493ebf6a' } : { sourcesLive: [
       { type: 'application/vnd.apple.mpegurl', src: 'https://cdn.example/main.m3u8' },
       { type: 'application/hls+legacy', src: 'https://cdn.example/legacy.m3u8' },
       { type: 'application/dash+xml', src: 'https://cdn.example/main.mpd' }
     ] }));
   assert.equal(result.length, 2);
   assert.equal(result[0].tvgId, 'Antena3.es');
+  assert.equal(result[1].resolver.format, 'application/hls+legacy');
   const unavailable = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async () => Response.json({ error: 'required_registered' }));
   assert.equal(unavailable.length, 0);
 });

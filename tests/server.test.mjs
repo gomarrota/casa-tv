@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseM3u, makeCatalog } from '../server/playlist.mjs';
 import { refresh } from '../server/update.mjs';
-import { handle } from '../server/worker.mjs';
+import { handle, resolveStream } from '../server/worker.mjs';
 
 const playlist = '#EXTM3U\n#EXTINF:-1 tvg-id="TVR1.ro" group-title="Mixed",TVR 1\n#EXTVLCOPT:http-user-agent=CasaTest\nhttps://media.example/ro.m3u8\n#EXTINF:-1 tvg-id="La1.es" group-title="Mixed",La 1\nhttps://media.example/es.m3u8\n';
 const entries = () => parseM3u(playlist, { id: 'test' });
@@ -123,4 +123,31 @@ test('country prefixes in fallback lists preserve the requested channel name', (
   const parsed = parseM3u('#EXTM3U\n#EXTINF:-1,RO: KANAL D\nhttps://media.example/kanal.m3u8\n', { id: 'fallback', country: 'RO' });
   assert.equal(parsed[0].name, 'KANAL D');
   assert.equal(parsed[0].key, 'RO:kanal d');
+});
+
+test('official live sources resolve on authenticated playback and expose stable alternatives', async () => {
+  const official = { ...catalog.channels[0], streams: [
+    { url: 'https://api.atresplayer.com/player/v1/live/5a6a165a7ed1a834493ebf6a', resolver: { provider: 'atresplayer', format: 'application/vnd.apple.mpegurl' } },
+    { url: 'https://api.atresplayer.com/player/v1/live/5a6a165a7ed1a834493ebf6a', resolver: { provider: 'atresplayer', format: 'application/hls+legacy' } }
+  ] };
+  const officialEnv = { ...env, ASSETS: { fetch: async () => Response.json({ ...catalog, channels: [official] }) } };
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return Response.json({ sourcesLive: [
+    { type: 'application/vnd.apple.mpegurl', src: 'https://live.example/current.m3u8' },
+    { type: 'application/hls+legacy', src: 'https://live.example/current-legacy.m3u8' }
+  ] }); };
+  try {
+    const listed = await (await handle(request('/player_api.php', '&action=get_live_streams'), officialEnv)).json();
+    assert.match(listed[0].casa_streams[1].url, /\?source=1$/);
+    assert.equal(calls, 0);
+    const path = '/live/viewer/test-only-password/' + official.id + '.m3u8?source=1';
+    const played = await handle(new Request('https://casa.example' + path), officialEnv);
+    assert.equal(played.status, 302);
+    assert.equal(played.headers.get('Location'), 'https://live.example/current-legacy.m3u8');
+    assert.equal(calls, 1);
+    globalThis.fetch = async () => new Response('', { status: 403 });
+    assert.equal((await handle(new Request('https://casa.example' + path), officialEnv)).status, 403);
+    await assert.rejects(resolveStream({ url: 'https://private.example/player', resolver: { provider: 'atresplayer' } }), /unsupported-address/);
+  } finally { globalThis.fetch = originalFetch; }
 });
