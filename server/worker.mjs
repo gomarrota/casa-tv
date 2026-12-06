@@ -13,7 +13,10 @@ async function loadCatalog(env, origin) {
   }
   if (lastCatalog && Date.now() < nextRefresh) return lastCatalog;
   try {
-    const response = await fetch(env.CATALOG_URL || 'https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json', {
+    const catalogUrl = new URL(env.CATALOG_URL || 'https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json');
+    // Match the refresh interval so upstream CDN caches cannot keep an older list.
+    catalogUrl.searchParams.set('_casa_refresh', String(Math.floor(Date.now() / 120000)));
+    const response = await fetch(catalogUrl.href, {
       signal: AbortSignal.timeout(15000), cf: { cacheTtl: 120, cacheEverything: true }
     });
     if (!response.ok) throw new Error('Catalogue unavailable');
