@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parseM3u, makeCatalog } from './playlist.mjs';
 import { selectCatalog, publishBackups } from './selection.mjs';
 import { parseTdtMarkdown } from './tdt.mjs';
+import { parseNexus } from './nexus.mjs';
 import { auditCatalog, rankCatalog } from './health.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +44,8 @@ export async function refresh({ base = root, fetcher = fetch, config, verifyStre
         }
         text = Buffer.concat(chunks).toString('utf8');
       }
-      const entries = source.format === 'tdt-markdown' ? parseTdtMarkdown(text, source) : parseM3u(text, source);
+      const entries = source.format === 'nexus-json' ? parseNexus(text, source)
+        : source.format === 'tdt-markdown' ? parseTdtMarkdown(text, source) : parseM3u(text, source);
       // Avoid replacing a known country list with an empty or corrupt response.
       if (old[source.id]?.entries?.length && entries.length === 0) throw new Error('Source lost all matching channels');
       next[source.id] = { text, entries, etag: response.status === 304 ? old[source.id]?.etag : response.headers.get('etag') || undefined,

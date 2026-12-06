@@ -34,6 +34,47 @@
       "id": "extra-ro-audio",
       "url": "https://raw.githubusercontent.com/dacian123CH/romanian-iptv/main/Romania_RO_Audio_MASTER.m3u",
       "country": "RO"
+    },
+    {
+      "id": "extra-nexus-ro",
+      "country": "RO",
+      "format": "nexus-json",
+      "url": "https://dearbulut.github.io/iptv/api/v1/by-country/ro.json"
+    },
+    {
+      "id": "extra-nexus-es",
+      "country": "ES",
+      "format": "nexus-json",
+      "url": "https://dearbulut.github.io/iptv/api/v1/by-country/es.json"
+    },
+    {
+      "id": "extra-duck-ro",
+      "country": "RO",
+      "url": "https://DuckKota.github.io/iptv/playlists/country/ro.m3u"
+    },
+    {
+      "id": "extra-duck-es",
+      "country": "ES",
+      "url": "https://DuckKota.github.io/iptv/playlists/country/es.m3u"
+    },
+    {
+      "id": "extra-hmlendea",
+      "country": "RO",
+      "url": "https://raw.githubusercontent.com/hmlendea/iptv-playlist/master/ro.m3u"
+    },
+    {
+      "id": "extra-toporan",
+      "country": "RO",
+      "url": "https://raw.githubusercontent.com/toporan/tvro-m3u/main/romania_tv.m3u"
+    },
+    {
+      "id": "extra-teleonline",
+      "country": "ES",
+      "url": "https://raw.githubusercontent.com/teleonline/listas/main/tv.m3u8"
+    },
+    {
+      "id": "extra-dmandache",
+      "url": "https://raw.githubusercontent.com/dmandache/my-iptv-playlist/master/tv.m3u"
     }
   ]
 }
