@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "romania": 36,
-  "spain": 15,
+  "spain": 13,
   "sources": [
     {
       "id": "tdtchannels",
@@ -22,11 +22,26 @@
       "id": "spain",
       "state": "fresh",
       "count": 311
+    },
+    {
+      "id": "extra-romania",
+      "state": "fresh",
+      "count": 15
+    },
+    {
+      "id": "extra-spain",
+      "state": "fresh",
+      "count": 48
+    },
+    {
+      "id": "extra-ro-audio",
+      "state": "fresh",
+      "count": 14
     }
   ],
   "selection": {
-    "requested": 79,
-    "available": 59,
+    "requested": 76,
+    "available": 67,
     "byCountry": {
       "RO": {
         "requested": 40,
@@ -36,23 +51,12 @@
         ]
       },
       "ES": {
-        "requested": 39,
-        "available": 20,
+        "requested": 36,
+        "available": 28,
         "missing": [
-          "Antena 3",
-          "Telecinco",
-          "Cuatro",
-          "laSexta",
-          "FDF",
-          "Neox",
-          "Energy",
-          "Atreseries",
           "Veo 7",
-          "Be Mad",
           "DKISS",
-          "Divinity",
           "TEN",
-          "Aragón TV",
           "Canal Sur",
           "TPA",
           "DAZN LaLiga",
@@ -63,10 +67,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T13:34:05.732Z",
-    "sampled": 43,
-    "browserSampled": 37,
-    "published": 51,
+    "checkedAt": "2026-12-06T18:29:07.788Z",
+    "sampled": 41,
+    "browserSampled": 35,
+    "published": 49,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -90,10 +94,52 @@
         ]
       },
       {
+        "name": "Antena 3",
+        "country": "ES",
+        "reasons": [
+          "network-error"
+        ]
+      },
+      {
+        "name": "Telecinco",
+        "country": "ES",
+        "reasons": [
+          "http-400"
+        ]
+      },
+      {
+        "name": "Cuatro",
+        "country": "ES",
+        "reasons": [
+          "http-400"
+        ]
+      },
+      {
+        "name": "laSexta",
+        "country": "ES",
+        "reasons": [
+          "http-400"
+        ]
+      },
+      {
         "name": "La Séptima",
         "country": "ES",
         "reasons": [
           "not-a-video-playlist"
+        ]
+      },
+      {
+        "name": "FDF",
+        "country": "ES",
+        "reasons": [
+          "http-400"
+        ]
+      },
+      {
+        "name": "Neox",
+        "country": "ES",
+        "reasons": [
+          "http-400"
         ]
       },
       {
@@ -104,17 +150,46 @@
         ]
       },
       {
-        "name": "Mega",
+        "name": "Energy",
         "country": "ES",
         "reasons": [
-          "http-404"
+          "http-403"
         ]
       },
       {
-        "name": "ETB2",
+        "name": "Atreseries",
         "country": "ES",
         "reasons": [
-          "drm-required"
+          "network-error"
+        ]
+      },
+      {
+        "name": "Be Mad",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Mega",
+        "country": "ES",
+        "reasons": [
+          "http-404",
+          "http-400"
+        ]
+      },
+      {
+        "name": "Divinity",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Aragón TV",
+        "country": "ES",
+        "reasons": [
+          "network-error"
         ]
       },
       {
@@ -212,12 +287,12 @@
     "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device.",
     "withBackup": [
       {
-        "country": "ES",
-        "name": "La 2"
+        "country": "RO",
+        "name": "Pro TV"
       },
       {
         "country": "ES",
-        "name": "TRECE"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -233,10 +308,6 @@
       }
     ],
     "withoutBackup": [
-      {
-        "country": "RO",
-        "name": "Pro TV"
-      },
       {
         "country": "RO",
         "name": "Kanal D"
@@ -383,6 +454,10 @@
       },
       {
         "country": "ES",
+        "name": "TRECE"
+      },
+      {
+        "country": "ES",
         "name": "DMAX"
       },
       {
@@ -403,19 +478,11 @@
       },
       {
         "country": "ES",
-        "name": "TV3"
-      },
-      {
-        "country": "ES",
-        "name": "TVG"
+        "name": "ETB2"
       },
       {
         "country": "ES",
         "name": "Telemadrid"
-      },
-      {
-        "country": "ES",
-        "name": "Canal Extremadura TV"
       }
     ]
   }
