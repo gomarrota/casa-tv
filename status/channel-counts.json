@@ -67,9 +67,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T18:35:56.220Z",
-    "sampled": 41,
-    "browserSampled": 35,
+    "checkedAt": "2026-12-06T18:40:42.123Z",
+    "sampled": 42,
+    "browserSampled": 36,
     "published": 49,
     "unavailable": [
       {
@@ -267,13 +267,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "DigiSport 3",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
