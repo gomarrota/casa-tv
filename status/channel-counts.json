@@ -63,9 +63,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T00:21:28.988Z",
-    "sampled": 45,
-    "browserSampled": 39,
+    "checkedAt": "2026-12-06T04:03:05.536Z",
+    "sampled": 40,
+    "browserSampled": 33,
     "published": 52,
     "unavailable": [
       {
@@ -149,6 +149,10 @@
       {
         "name": "Kanal D2",
         "country": "RO"
+      },
+      {
+        "name": "AXN",
+        "country": "RO"
       }
     ],
     "unverified": [
@@ -160,10 +164,38 @@
         ]
       },
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AMC",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Diva",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -185,6 +217,13 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
