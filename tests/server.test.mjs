@@ -76,6 +76,7 @@ test('Xtream account, categories, filtering, redirect and M3U export agree', asy
   assert.equal((await (await handle(request('/player_api.php', '&action=get_live_categories'), env)).json()).length, 2);
   const streams = await (await handle(request('/player_api.php', '&action=get_live_streams&category_id=1'), env)).json();
   assert.equal(streams.length, 1);
+  assert.equal(streams[0].direct_source, `https://casa.example/live/viewer/test-only-password/${streams[0].stream_id}.m3u8`);
   const redir = await handle(new Request(`https://casa.example/live/viewer/test-only-password/${streams[0].stream_id}.m3u8`), env);
   assert.equal(redir.status, 302);
   assert.equal(redir.headers.get('Location'), 'https://media.example/ro.m3u8');
