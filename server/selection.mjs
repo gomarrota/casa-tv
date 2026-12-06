@@ -119,7 +119,7 @@ export function selectCatalog(catalog, previous = null) {
       const primary = matches.find(c => c.key === anchor?.key) || matches[0];
       const streams = [], seen = new Set();
       for (const candidate of [primary, ...matches.filter(c => c !== primary)]) for (const stream of candidate.streams) {
-        const signature = JSON.stringify([stream.url, Object.entries(stream.headers || {}).sort()]);
+        const signature = JSON.stringify([stream.url, Object.entries(stream.headers || {}).sort(), stream.resolver]);
         if (!seen.has(signature)) { seen.add(signature); streams.push(stream); }
       }
       channels.push({ ...primary, ...(anchor ? { id: anchor.id, key: anchor.key } : {}),
@@ -143,9 +143,10 @@ export function publishBackups(catalog) {
     const candidates = channel.streams.slice(1).filter(stream => {
       // This feed passed the media probe but repeatedly stalled in Blink.
       if (channel.name === 'Clan' && stream.url === 'https://stream.ads.ottera.tv/playlist.m3u8?network_id=15620') return false;
-      if (!stream.health?.browserCompatible) return false;
+      const regional = stream.resolver?.provider === 'atresplayer' && stream.health?.reason === 'http-403';
+      if (!stream.health?.browserCompatible && !regional) return false;
       const url = new URL(stream.url);
-      return url.host !== primary.host || url.pathname !== primary.pathname;
+      return url.host !== primary.host || url.pathname !== primary.pathname || JSON.stringify(stream.resolver) !== JSON.stringify(channel.streams[0].resolver);
     });
     const broadcaster = candidates.find(s => {
       const url = new URL(s.url);
@@ -162,7 +163,7 @@ export function publishBackups(catalog) {
     occupied.add(id);
     channels.push({ ...channel, key, selectionKey: channel.selectionKey + ':backup',
       id, name: channel.name + ' (Backup)', streams: [backup], backupOf: channel.id });
-    withBackup.push(label);
+    withBackup.push({ ...label, ...(backup.health?.browserCompatible ? {} : { verification: 'requires regional playback check' }) });
   }
   return { ...catalog, channels, playback: { ...catalog.playback, withBackup, withoutBackup } };
 }

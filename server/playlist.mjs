@@ -95,8 +95,8 @@ export function makeCatalog(entries, previous = null) {
         tvgId: entry.tvgId, logo: entry.logo, streams: [] };
       grouped.set(entry.key, c);
     }
-    if (!c.streams.some(s => s.url === entry.url && JSON.stringify(s.headers) === JSON.stringify(entry.headers))) {
-      c.streams.push({ url: entry.url, headers: entry.headers, source: entry.source });
+    if (!c.streams.some(s => s.url === entry.url && JSON.stringify(s.headers) === JSON.stringify(entry.headers) && JSON.stringify(s.resolver) === JSON.stringify(entry.resolver))) {
+      c.streams.push({ url: entry.url, headers: entry.headers, source: entry.source, ...(entry.resolver ? { resolver: entry.resolver } : {}) });
     }
   }
   return { version: 1, updatedAt: new Date().toISOString(),

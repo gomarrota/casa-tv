@@ -8,7 +8,6 @@ const services = {
   nova: ['Nova', 'Nova.es'],
   mega: ['Mega', 'Mega.es']
 };
-const types = new Set(['application/vnd.apple.mpegurl', 'application/hls+legacy', 'application/hls+ssai']);
 const safe = value => String(value || '').replace(/[\r\n"]/g, '');
 
 async function api(address, fetcher) {
@@ -31,18 +30,14 @@ export async function parseAtres(text, source, fetcher = fetch) {
     if (!services[slug]) return [];
     try {
       const page = await api(row.link.href, fetcher);
-      const video = await api(page.urlVideo, fetcher);
-      if (video.error || !Array.isArray(video.sourcesLive)) {
-        console.log('Official Atresplayer ' + slug + ': no public HLS sources');
-        return [];
-      }
       const [name, id] = services[slug];
-      const lines = ['#EXTM3U'];
-      for (const stream of video.sourcesLive) {
-        if (!types.has(stream.type) || typeof stream.src !== 'string') continue;
-        lines.push('#EXTINF:-1 tvg-id="' + id + '",' + name, safe(stream.src));
-      }
-      return parseM3u(lines.join('\n'), source);
+      const lines = ['#EXTM3U', '#EXTINF:-1 tvg-id="' + id + '",' + name, safe(page.urlVideo)];
+      const entry = parseM3u(lines.join('\n'), source)[0];
+      if (!entry || !/^https:\/\/api\.atresplayer\.com\/player\/v1\/live\/[a-f0-9]{24}$/.test(entry.url)) return [];
+      // Resolve at playback time. The official API chooses the viewer's region and expiry.
+      return ['application/vnd.apple.mpegurl', 'application/hls+legacy'].map(format => ({
+        ...entry, resolver: { provider: 'atresplayer', format }
+      }));
     } catch (error) {
       console.log('Official Atresplayer ' + slug + ': ' + (/^HTTP \d/.test(error.message) ? error.message : 'discovery failed'));
       return [];

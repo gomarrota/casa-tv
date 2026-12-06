@@ -1,3 +1,20 @@
+export async function resolveStream(stream, { fetcher = fetch, signal = AbortSignal.timeout(15000) } = {}) {
+  if (!stream.resolver) return stream.url;
+  const api = new URL(stream.url);
+  if (stream.resolver.provider !== 'atresplayer' || !['application/vnd.apple.mpegurl', 'application/hls+legacy'].includes(stream.resolver.format) || api.protocol !== 'https:' ||
+      api.hostname !== 'api.atresplayer.com' || !/^\/player\/v1\/live\/[a-f0-9]{24}$/.test(api.pathname)) {
+    throw new Error('unsupported-address');
+  }
+  const response = await fetcher(api.href, { signal,
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' } });
+  if (!response.ok) throw new Error('http-' + response.status);
+  const data = await response.json();
+  if (data.error) throw new Error('http-403');
+  const source = data.sourcesLive?.find(s => s.type === stream.resolver.format);
+  if (!source || !/^https:\/\//.test(source.src)) throw new Error('not-a-video-playlist');
+  return source.src;
+}
+
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const categories = [{ category_id: '1', category_name: 'Romania', parent_id: 0 },
@@ -58,9 +75,16 @@ async function handleRequest(request, env) {
   if (route) {
     const channel = channels.find(c => c.id === Number(route[3]));
     if (!channel?.streams?.length) return json({ error: 'Channel not found' }, 404);
-    return new Response(null, { status: 302, headers: { Location: channel.streams[0].url, 'Cache-Control': 'no-store' } });
+    const index = Number(url.searchParams.get('source') || 0);
+    if (!Number.isInteger(index) || index < 0 || !channel.streams[index]) return json({ error: 'Stream option not found' }, 404);
+    try {
+      const target = await resolveStream(channel.streams[index]);
+      return new Response(null, { status: 302, headers: { Location: target, 'Cache-Control': 'no-store' } });
+    } catch (error) {
+      return json({ error: 'Upstream live source is unavailable in this region' }, error.message === 'http-403' ? 403 : 502);
+    }
   }
-  const playUrl = c => `${url.origin}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${c.id}.m3u8`;
+  const playUrl = (c, index = 0) => `${url.origin}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${c.id}.m3u8${index ? '?source=' + index : ''}`;
   if (url.pathname === '/xmltv.php') return new Response('<?xml version="1.0" encoding="UTF-8"?><tv generator-info-name="Casa TV"></tv>', {
     headers: { 'Content-Type': 'application/xml', 'Cache-Control': 'no-store' } });
   if (url.pathname === '/get.php') {
@@ -86,7 +110,7 @@ async function handleRequest(request, env) {
       num: i + 1, name: c.name, stream_type: 'live', stream_id: c.id, stream_icon: c.logo || '',
       epg_channel_id: c.tvgId || '', added: '0', category_id: c.categoryId, category_ids: [Number(c.categoryId)],
       custom_sid: '', tv_archive: 0, direct_source: playUrl(c), tv_archive_duration: 0,
-      container_extension: 'm3u8', casa_key: c.key, casa_streams: c.streams
+      container_extension: 'm3u8', casa_key: c.key, casa_streams: c.streams.map((stream, index) => stream.resolver ? { ...stream, url: playUrl(c, index) } : stream)
     })));
   }
   if (action === 'get_short_epg' || action === 'get_simple_data_table') return json({ epg_listings: [] });

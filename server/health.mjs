@@ -1,3 +1,4 @@
+import { resolveStream } from './worker.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -94,7 +95,8 @@ export async function checkStream(stream, { fetcher = fetch, timeout = 18000 } =
     return { kind: 'hls', playbackUrl: response.url };
   }
   try {
-    const result = await inspect(stream.url);
+    const address = await resolveStream(stream, { fetcher, signal: controller.signal });
+    const result = await inspect(address);
     return { ok: true, reason: 'manifest-and-fragment', ...result, manifestCors, mediaCors,
       browserCompatible: result.kind === 'hls' && manifestCors && mediaCors && !customHeaders,
       customHeaders, checkedAt };
