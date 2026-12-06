@@ -14,8 +14,12 @@ const safe = value => String(value || '').replace(/[\r\n"]/g, '');
 async function api(address, fetcher) {
   const url = new URL(address);
   if (url.protocol !== 'https:' || url.hostname !== 'api.atresplayer.com') throw new Error('Unexpected API address');
-  const response = await fetcher(url.href, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error('Official live API unavailable');
+  const response = await fetcher(url.href, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' } });
+  if (!response.ok) {
+    let code = '';
+    try { code = String((await response.json()).error || '').replace(/[^a-zA-Z0-9_]/g, '').slice(0,60); } catch {}
+    throw new Error('HTTP ' + response.status + (code ? ' ' + code : ''));
+  }
   return response.json();
 }
 
@@ -28,7 +32,10 @@ export async function parseAtres(text, source, fetcher = fetch) {
     try {
       const page = await api(row.link.href, fetcher);
       const video = await api(page.urlVideo, fetcher);
-      if (video.error || !Array.isArray(video.sourcesLive)) return [];
+      if (video.error || !Array.isArray(video.sourcesLive)) {
+        console.log('Official Atresplayer ' + slug + ': no public HLS sources');
+        return [];
+      }
       const [name, id] = services[slug];
       const lines = ['#EXTM3U'];
       for (const stream of video.sourcesLive) {
@@ -36,7 +43,10 @@ export async function parseAtres(text, source, fetcher = fetch) {
         lines.push('#EXTINF:-1 tvg-id="' + id + '",' + name, safe(stream.src));
       }
       return parseM3u(lines.join('\n'), source);
-    } catch { return []; }
+    } catch (error) {
+      console.log('Official Atresplayer ' + slug + ': ' + (/^HTTP \d/.test(error.message) ? error.message : 'discovery failed'));
+      return [];
+    }
   }));
   return entries.flat();
 }
