@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "romania": 36,
-  "spain": 15,
+  "spain": 23,
   "sources": [
     {
       "id": "tdtchannels",
@@ -81,7 +81,7 @@
     {
       "id": "atresplayer",
       "state": "fresh",
-      "count": 4
+      "count": 10
     }
   ],
   "selection": {
@@ -112,10 +112,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T19:11:52.901Z",
-    "sampled": 42,
-    "browserSampled": 37,
-    "published": 51,
+    "checkedAt": "2026-12-06T19:17:21.617Z",
+    "sampled": 41,
+    "browserSampled": 36,
+    "published": 59,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -164,63 +164,6 @@
         "country": "ES",
         "reasons": [
           "http-400"
-        ]
-      },
-      {
-        "name": "Neox",
-        "country": "ES",
-        "reasons": [
-          "http-400"
-        ]
-      },
-      {
-        "name": "Nova",
-        "country": "ES",
-        "reasons": [
-          "http-404"
-        ]
-      },
-      {
-        "name": "Energy",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Atreseries",
-        "country": "ES",
-        "reasons": [
-          "network-error"
-        ]
-      },
-      {
-        "name": "Be Mad",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Mega",
-        "country": "ES",
-        "reasons": [
-          "http-404",
-          "http-400"
-        ]
-      },
-      {
-        "name": "Divinity",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Aragón TV",
-        "country": "ES",
-        "reasons": [
-          "network-error"
         ]
       },
       {
@@ -297,9 +240,17 @@
         ]
       },
       {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Antena 3",
         "country": "ES",
         "reasons": [
+          "network-error",
           "http-403"
         ]
       },
@@ -311,7 +262,63 @@
         ]
       },
       {
+        "name": "Neox",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Nova",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Energy",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Atreseries",
+        "country": "ES",
+        "reasons": [
+          "network-error"
+        ]
+      },
+      {
+        "name": "Be Mad",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Mega",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Divinity",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
         "name": "Boing",
+        "country": "ES",
+        "reasons": [
+          "network-error"
+        ]
+      },
+      {
+        "name": "Aragón TV",
         "country": "ES",
         "reasons": [
           "network-error"
@@ -325,14 +332,74 @@
         "name": "Kanal D"
       },
       {
+        "country": "RO",
+        "name": "Romania TV",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Realitatea Plus",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Prima Sport 1",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "TVR 1",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "TVR 2",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Kanal D2",
+        "verification": "native player required"
+      },
+      {
+        "country": "RO",
+        "name": "AXN",
+        "verification": "native player required"
+      },
+      {
+        "country": "RO",
+        "name": "Disney Junior",
+        "verification": "unverified"
+      },
+      {
         "country": "ES",
         "name": "Antena 3",
-        "verification": "requires regional playback check"
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "La 1",
+        "verification": "unverified"
       },
       {
         "country": "ES",
         "name": "laSexta",
-        "verification": "requires regional playback check"
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "La 2",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Neox",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Nova",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -344,7 +411,27 @@
       },
       {
         "country": "ES",
+        "name": "Mega",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Squirrel",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Teledeporte",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
         "name": "Real Madrid TV"
+      },
+      {
+        "country": "ES",
+        "name": "Clan",
+        "verification": "unverified"
       }
     ],
     "withoutBackup": [
@@ -354,19 +441,11 @@
       },
       {
         "country": "RO",
-        "name": "Romania TV"
-      },
-      {
-        "country": "RO",
         "name": "DigiSport 1"
       },
       {
         "country": "RO",
         "name": "Antena 3 CNN"
-      },
-      {
-        "country": "RO",
-        "name": "Realitatea Plus"
       },
       {
         "country": "RO",
@@ -394,15 +473,7 @@
       },
       {
         "country": "RO",
-        "name": "Prima Sport 1"
-      },
-      {
-        "country": "RO",
         "name": "Diva"
-      },
-      {
-        "country": "RO",
-        "name": "TVR 1"
       },
       {
         "country": "RO",
@@ -410,19 +481,7 @@
       },
       {
         "country": "RO",
-        "name": "TVR 2"
-      },
-      {
-        "country": "RO",
         "name": "Cinemaraton"
-      },
-      {
-        "country": "RO",
-        "name": "Kanal D2"
-      },
-      {
-        "country": "RO",
-        "name": "AXN"
       },
       {
         "country": "RO",
@@ -431,10 +490,6 @@
       {
         "country": "RO",
         "name": "Acasa"
-      },
-      {
-        "country": "RO",
-        "name": "Disney Junior"
       },
       {
         "country": "RO",
@@ -490,11 +545,7 @@
       },
       {
         "country": "ES",
-        "name": "La 1"
-      },
-      {
-        "country": "ES",
-        "name": "La 2"
+        "name": "Energy"
       },
       {
         "country": "ES",
@@ -502,7 +553,15 @@
       },
       {
         "country": "ES",
-        "name": "Squirrel"
+        "name": "Atreseries"
+      },
+      {
+        "country": "ES",
+        "name": "Be Mad"
+      },
+      {
+        "country": "ES",
+        "name": "Divinity"
       },
       {
         "country": "ES",
@@ -514,11 +573,7 @@
       },
       {
         "country": "ES",
-        "name": "Teledeporte"
-      },
-      {
-        "country": "ES",
-        "name": "Clan"
+        "name": "Aragón TV"
       },
       {
         "country": "ES",
