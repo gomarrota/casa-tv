@@ -51,6 +51,12 @@ Channel availability, device codecs, geographical restrictions, source permissio
 
 Stay within GitHub and Cloudflare's free quotas. The selected Worker plan currently provides 100,000 requests per day. There is no guarantee of permanent free quotas or uninterrupted third-party streams.
 
+## Backup feeds in Xtream players
+
+Channels with a second distinct feed that passes the HLS media and browser CORS checks have an adjacent **(Backup)** entry in the same country. Select that entry if the main feed fails. Both feeds are checked during the hourly refresh. The status report lists services with and without a checked backup. A second source is available for only some channels. Playback still depends on the viewer's location, browser and upstream server.
+
+The selected Spanish services exclude Televisión Canaria, TV3, TVG and Canal Extremadura TV. Clan is included. Antena 3, laSexta, Nova, Mega and Neox remain in the requested selection and appear when a source supplies a usable feed.
+
 ## Android TV test app
 
 Enter the server URL and your private Xtream username/password under **Server login**. Use arrows to browse, OK to play, hold OK or Menu to toggle a favourite, and Back to return from playback. Search, country filters, refresh, and server login are reachable by remote.
