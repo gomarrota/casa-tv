@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "romania": 36,
-  "spain": 13,
+  "spain": 15,
   "sources": [
     {
       "id": "tdtchannels",
@@ -81,7 +81,7 @@
     {
       "id": "atresplayer",
       "state": "fresh",
-      "count": 0
+      "count": 4
     }
   ],
   "selection": {
@@ -112,10 +112,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T19:07:03.389Z",
+    "checkedAt": "2026-12-06T19:11:52.901Z",
     "sampled": 42,
     "browserSampled": 37,
-    "published": 49,
+    "published": 51,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -139,13 +139,6 @@
         ]
       },
       {
-        "name": "Antena 3",
-        "country": "ES",
-        "reasons": [
-          "network-error"
-        ]
-      },
-      {
         "name": "Telecinco",
         "country": "ES",
         "reasons": [
@@ -154,13 +147,6 @@
       },
       {
         "name": "Cuatro",
-        "country": "ES",
-        "reasons": [
-          "http-400"
-        ]
-      },
-      {
-        "name": "laSexta",
         "country": "ES",
         "reasons": [
           "http-400"
@@ -311,6 +297,20 @@
         ]
       },
       {
+        "name": "Antena 3",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "laSexta",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
         "name": "Boing",
         "country": "ES",
         "reasons": [
@@ -323,6 +323,16 @@
       {
         "country": "RO",
         "name": "Kanal D"
+      },
+      {
+        "country": "ES",
+        "name": "Antena 3",
+        "verification": "requires regional playback check"
+      },
+      {
+        "country": "ES",
+        "name": "laSexta",
+        "verification": "requires regional playback check"
       },
       {
         "country": "ES",
