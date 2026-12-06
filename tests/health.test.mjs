@@ -1,3 +1,4 @@
+import { parseNexus } from '../server/nexus.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkStream, rankCatalog } from '../server/health.mjs';
@@ -65,4 +66,19 @@ test('single-channel M3U wrappers are resolved and native-only headers are not m
   assert.equal(result.ok, true);
   assert.equal(result.playbackUrl, 'https://media.example/real.m3u8');
   assert.equal(result.browserCompatible, false);
+});
+
+test('the channel API imports all alternatives with country identity and required headers', () => {
+  const entries = parseNexus(JSON.stringify([
+    { id: 'La1.es', name: 'La 1', country: 'ES', streams: [
+      { url: 'https://one.example/live.m3u8' },
+      { url: 'https://two.example/live.m3u8', referrer: 'https://tv.example/', user_agent: 'Example UA' }
+    ] },
+    { id: 'TVR1.ro', name: 'TVR 1', country: 'RO', streams: [{ url: 'https://other.example/live.m3u8' }] }
+  ]), { id: 'extra-api', country: 'ES' });
+  assert.equal(entries.length, 2);
+  assert.equal(entries[0].tvgId, 'La1.es');
+  assert.equal(entries[1].headers.Referer, 'https://tv.example/');
+  assert.equal(entries[1].headers['User-Agent'], 'Example UA');
+  assert.throws(() => parseNexus('{}', { country: 'ES' }), /Invalid channel API/);
 });
