@@ -107,9 +107,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T18:59:05.695Z",
+    "checkedAt": "2026-12-06T19:00:24.610Z",
     "sampled": 42,
-    "browserSampled": 36,
+    "browserSampled": 37,
     "published": 49,
     "unavailable": [
       {
@@ -260,10 +260,6 @@
       {
         "name": "Cinemaraton",
         "country": "RO"
-      },
-      {
-        "name": "Kanal D2",
-        "country": "RO"
       }
     ],
     "unverified": [
@@ -320,6 +316,10 @@
     "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device.",
     "withBackup": [
       {
+        "country": "RO",
+        "name": "Kanal D"
+      },
+      {
         "country": "ES",
         "name": "TRECE"
       },
@@ -336,10 +336,6 @@
       {
         "country": "RO",
         "name": "Pro TV"
-      },
-      {
-        "country": "RO",
-        "name": "Kanal D"
       },
       {
         "country": "RO",
