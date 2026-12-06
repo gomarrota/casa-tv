@@ -129,8 +129,8 @@ export function rankCatalog(catalog, results) {
   let sampled = 0, browserSampled = 0;
   const channels = catalog.channels.flatMap(channel => {
     const checked = channel.streams.map(stream => ({ ...stream, health: results.get(stream) }));
-    const hardFailure = stream => !stream.health?.ok && /^(?:http-404|http-410|not-a-video-playlist|empty-playlist|not-a-single-channel-playlist|drm-required|invalid-hls-key|invalid-initialization|invalid-media-fragment|unsupported-address|private-address)$/.test(stream.health?.reason || '');
-    const usable = checked.filter(s => !hardFailure(s) && (!s.source?.startsWith('extra-') || s.health?.browserCompatible));
+    const hardFailure = stream => !stream.health?.ok && /^(?:http-400|http-401|http-404|http-410|not-a-video-playlist|empty-playlist|not-a-single-channel-playlist|drm-required|invalid-hls-key|invalid-initialization|invalid-media-fragment|unsupported-address|private-address)$/.test(stream.health?.reason || '');
+    const usable = checked.filter(s => !hardFailure(s));
     const score = s => s.health?.browserCompatible ? 0 : s.health?.ok ? 1 : 2;
     usable.sort((a, b) => score(a) - score(b));
     if (!usable.length) {

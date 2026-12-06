@@ -2,11 +2,11 @@ import { parseM3u } from './playlist.mjs';
 
 // The public discovery sequence is also supported by Streamlink's Atresplayer plugin.
 const services = {
-  antena3: ['Antena 3', 'Antena3.es'],
-  lasexta: ['laSexta', 'LaSexta.es'],
-  neox: ['Neox', 'Neox.es'],
-  nova: ['Nova', 'Nova.es'],
-  mega: ['Mega', 'Mega.es']
+  antena3: ['Antena 3', 'Antena3.es', '5a6a165a7ed1a834493ebf6a'],
+  lasexta: ['laSexta', 'LaSexta.es', '5a6a172c7ed1a834493ebf6b'],
+  neox: ['Neox', 'Neox.es', '5a6a17da7ed1a834493ebf6d'],
+  nova: ['Nova', 'Nova.es', '5a6a180b7ed1a834493ebf6e'],
+  mega: ['Mega', 'Mega.es', '5a6a18357ed1a834493ebf6f']
 };
 const safe = value => String(value || '').replace(/[\r\n"]/g, '');
 
@@ -25,11 +25,13 @@ async function api(address, fetcher) {
 export async function parseAtres(text, source, fetcher = fetch) {
   const rows = JSON.parse(text).itemRows;
   if (!Array.isArray(rows)) throw new Error('Invalid live channel discovery response');
-  const entries = await Promise.all(rows.map(async row => {
-    const slug = row.link?.url?.match(/^\/directos\/([^/]+)\/$/)?.[1];
-    if (!services[slug]) return [];
+  const entries = await Promise.all(Object.keys(services).map(async slug => {
+    const row = rows.find(item => item.link?.url === '/directos/' + slug + '/');
+    // The row is region-dependent. These five stable IDs were confirmed on the official Spanish pages.
+
     try {
-      const page = await api(row.link.href, fetcher);
+      const page = row ? await api(row.link.href, fetcher)
+        : { urlVideo: 'https://api.atresplayer.com/player/v1/live/' + services[slug][2] };
       const [name, id] = services[slug];
       const lines = ['#EXTM3U', '#EXTINF:-1 tvg-id="' + id + '",' + name, safe(page.urlVideo)];
       const entry = parseM3u(lines.join('\n'), source)[0];

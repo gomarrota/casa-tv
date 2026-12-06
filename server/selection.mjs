@@ -143,18 +143,19 @@ export function publishBackups(catalog) {
     const candidates = channel.streams.slice(1).filter(stream => {
       // This feed passed the media probe but repeatedly stalled in Blink.
       if (channel.name === 'Clan' && stream.url === 'https://stream.ads.ottera.tv/playlist.m3u8?network_id=15620') return false;
-      const regional = stream.resolver?.provider === 'atresplayer' && stream.health?.reason === 'http-403';
-      if (!stream.health?.browserCompatible && !regional) return false;
       const url = new URL(stream.url);
       return url.host !== primary.host || url.pathname !== primary.pathname || JSON.stringify(stream.resolver) !== JSON.stringify(channel.streams[0].resolver);
     });
-    const broadcaster = candidates.find(s => {
+    const score = stream => stream.health?.browserCompatible ? 0 : stream.health?.ok ? 1 : 2;
+    candidates.sort((a, b) => score(a) - score(b));
+    const preferred = candidates.filter(stream => score(stream) === score(candidates[0]));
+    const broadcaster = preferred.find(s => {
       const url = new URL(s.url);
       if (channel.name === 'Real Madrid TV') return url.hostname === 'rmtv.akamaized.net' && url.pathname.includes('/rmtv-es-web/');
       if (channel.name === 'La 2') return url.hostname === 'rtvelivestream.rtve.es';
       return false;
     });
-    const backup = broadcaster || candidates.find(s => new URL(s.url).host !== primary.host) || candidates[0];
+    const backup = broadcaster || preferred.find(s => new URL(s.url).host !== primary.host) || preferred[0];
     const label = { country: channel.country, name: channel.name };
     if (!backup) { withoutBackup.push(label); continue; }
     const key = channel.key + ':backup';
@@ -163,7 +164,7 @@ export function publishBackups(catalog) {
     occupied.add(id);
     channels.push({ ...channel, key, selectionKey: channel.selectionKey + ':backup',
       id, name: channel.name + ' (Backup)', streams: [backup], backupOf: channel.id });
-    withBackup.push({ ...label, ...(backup.health?.browserCompatible ? {} : { verification: 'requires regional playback check' }) });
+    withBackup.push({ ...label, ...(backup.health?.browserCompatible ? {} : { verification: backup.health?.ok ? 'native player required' : 'unverified' }) });
   }
   return { ...catalog, channels, playback: { ...catalog.playback, withBackup, withoutBackup } };
 }
