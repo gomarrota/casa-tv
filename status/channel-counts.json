@@ -26,7 +26,7 @@
     {
       "id": "extra-romania",
       "state": "fresh",
-      "count": 15
+      "count": 14
     },
     {
       "id": "extra-spain",
@@ -67,7 +67,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T18:29:07.788Z",
+    "checkedAt": "2026-12-06T18:35:56.220Z",
     "sampled": 41,
     "browserSampled": 35,
     "published": 49,
@@ -287,12 +287,12 @@
     "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device.",
     "withBackup": [
       {
-        "country": "RO",
-        "name": "Pro TV"
+        "country": "ES",
+        "name": "La 2"
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "TRECE"
       },
       {
         "country": "ES",
@@ -301,13 +301,13 @@
       {
         "country": "ES",
         "name": "Real Madrid TV"
-      },
-      {
-        "country": "ES",
-        "name": "Clan"
       }
     ],
     "withoutBackup": [
+      {
+        "country": "RO",
+        "name": "Pro TV"
+      },
       {
         "country": "RO",
         "name": "Kanal D"
@@ -454,10 +454,6 @@
       },
       {
         "country": "ES",
-        "name": "TRECE"
-      },
-      {
-        "country": "ES",
         "name": "DMAX"
       },
       {
@@ -475,6 +471,10 @@
       {
         "country": "ES",
         "name": "Teledeporte"
+      },
+      {
+        "country": "ES",
+        "name": "Clan"
       },
       {
         "country": "ES",
