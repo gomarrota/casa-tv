@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Only these viewer-selected services may enter the published catalogue.
 // IDs identify services, not individual stream URLs or quality variants.
 const channel = (name, ids = [], aliases = []) => ({ name, ids, aliases });
@@ -77,7 +78,6 @@ export const requestedChannels = {
     channel('Canal Sur'),
     channel('ETB2', ['ETB2.es']),
     channel('TVG'),
-    channel('Televisión Canaria', ['TelevisionCanaria.es']),
     channel('Telemadrid', ['Telemadrid.es', 'ES300030ZT']),
     channel('Castilla-La Mancha Media', ['CMMTV.es'], ['CMM TV', 'CMM', 'Castilla La Mancha Television']),
     channel('TPA', [], ['TPA 7']),
@@ -135,4 +135,29 @@ export function selectCatalog(catalog, previous = null) {
     requested: Object.values(requestedChannels).reduce((sum, list) => sum + list.length, 0),
     available: channels.length, byCountry
   } };
+}
+
+export function publishBackups(catalog) {
+  const occupied = new Set(catalog.channels.map(c => c.id));
+  const channels = [], withBackup = [], withoutBackup = [];
+  for (const channel of catalog.channels) {
+    channels.push(channel);
+    const primary = new URL(channel.streams[0].url);
+    const candidates = channel.streams.slice(1).filter(stream => {
+      if (!stream.health?.browserCompatible) return false;
+      const url = new URL(stream.url);
+      return url.host !== primary.host || url.pathname !== primary.pathname;
+    });
+    const backup = candidates.find(s => new URL(s.url).host !== primary.host) || candidates[0];
+    const label = { country: channel.country, name: channel.name };
+    if (!backup) { withoutBackup.push(label); continue; }
+    const key = channel.key + ':backup';
+    let id = (createHash('sha256').update(key).digest().readUInt32BE(0) & 0x7fffffff) || 1;
+    while (occupied.has(id)) id = id % 0x7fffffff + 1;
+    occupied.add(id);
+    channels.push({ ...channel, key, selectionKey: channel.selectionKey + ':backup',
+      id, name: channel.name + ' (Backup)', streams: [backup], backupOf: channel.id });
+    withBackup.push(label);
+  }
+  return { ...catalog, channels, playback: { ...catalog.playback, withBackup, withoutBackup } };
 }

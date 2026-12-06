@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseM3u, makeCatalog } from './playlist.mjs';
-import { selectCatalog } from './selection.mjs';
+import { selectCatalog, publishBackups } from './selection.mjs';
 import { parseTdtMarkdown } from './tdt.mjs';
 import { auditCatalog, rankCatalog } from './health.mjs';
 
@@ -66,7 +66,7 @@ export async function refresh({ base = root, fetcher = fetch, config, verifyStre
     const { report, results } = await auditCatalog(catalog, { fetcher: streamFetcher });
     const ranked = rankCatalog(catalog, results);
     if (!ranked.channels.length) throw new Error('Every stream failed playback checks; previous catalogue preserved');
-    catalog = ranked;
+    catalog = publishBackups(ranked);
     await atomicJson(resolve(base, 'status/stream-audit.json'), report);
   }
   await atomicJson(cachePath, next);
