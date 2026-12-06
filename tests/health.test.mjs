@@ -98,3 +98,13 @@ test('official live discovery imports HLS alternatives and excludes errors and u
   const unavailable = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async () => Response.json({ error: 'required_registered' }));
   assert.ok(!unavailable.some(entry => entry.tvgId === 'Antena3.es'));
 });
+
+test('current official resolvers take priority over unresponsive unverified links', () => {
+  const unknown = { url: 'https://old.example/live.m3u8' };
+  const official = { url: 'https://api.atresplayer.com/player/v1/live/5a6a165a7ed1a834493ebf6a', resolver: { provider: 'atresplayer', format: 'application/vnd.apple.mpegurl' } };
+  const result = rankCatalog({ channels: [{ name: 'Antena 3', country: 'ES', streams: [unknown, official] }] }, new Map([
+    [unknown, { ok: false, reason: 'network-error' }],
+    [official, { ok: false, reason: 'http-403' }]
+  ]));
+  assert.equal(result.channels[0].streams[0].resolver.provider, 'atresplayer');
+});
