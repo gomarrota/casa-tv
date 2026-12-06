@@ -12,7 +12,7 @@ Browsers force HTTPS on all `.dev` domains through HSTS preloading. An HTTP-only
 
 ## Status
 
-The Worker is deployed on Cloudflare's free tier. The hourly GitHub Actions workflow refreshes a custom selection of 40 Romanian and 40 Spanish services requested by the owner on 2026-12-06. Only requested services actually present in the sources are published, in the requested order within each country. The current counts and missing names are published in [status/channel-counts.json](status/channel-counts.json). Entries have not all been playback-tested.
+The Worker is deployed on Cloudflare's free tier. The hourly GitHub Actions workflow refreshes a custom selection of 40 Romanian and 36 Spanish services requested by the owner on 2026-12-06. Only requested services actually present in the sources are published, in the requested order within each country. The current counts and missing names are published in [status/channel-counts.json](status/channel-counts.json). Entries have not all been playback-tested.
 
 The Android TV test APK was built and its signature verified. It supports Android 6.0 or later, pending testing on the target box. The APK and complete Android source package were supplied separately. This repository contains the server and catalogue automation.
 
@@ -31,7 +31,7 @@ Domain renewal is separate from catalogue refreshes. `.github/workflows/renew.ym
 
 `.github/workflows/update.yml` runs hourly at 17 minutes past the hour (UTC), and can be run manually from GitHub Actions. GitHub may delay scheduled jobs. No paid services or Cloudflare deployment token are required for catalogue refreshes.
 
-The updater reads IPTV-Scraper-Zilla's mixed playlist plus iptv-org's Romania and Spain country lists. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
+The updater reads IPTV-Scraper-Zilla's mixed playlist, iptv-org's Romania and Spain country lists, TDTChannels, Free-TV country lists and the additional Romanian audio playlist configured in sources.json. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
 
 [server/selection.mjs](server/selection.mjs) contains the owner's exact channel selection and known service aliases. The selection is applied on every refresh, including cached source data. Quality/source duplicates become alternative streams for one displayed channel. Regional, international, English-language, and numbered sister services are not used as substitutes for a missing requested service. A requested service that later appears in a source is included automatically when its identity matches. The missing list describes catalogue availability, not a successful playback test.
 
@@ -87,6 +87,8 @@ The Android source package uses Gradle 9.6.0, Android Gradle Plugin 9.4.0, Andro
 - https://github.com/abusaeeidx/IPTV-Scraper-Zilla
 - https://github.com/iptv-org/iptv
 - https://github.com/LaQuay/TDTChannels
+- https://github.com/Free-TV/IPTV
+- https://github.com/dacian123CH/romanian-iptv
 - https://developer.android.com/media/media3/exoplayer/hello-world
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
