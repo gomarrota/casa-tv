@@ -75,6 +75,12 @@
     {
       "id": "extra-dmandache",
       "url": "https://raw.githubusercontent.com/dmandache/my-iptv-playlist/master/tv.m3u"
+    },
+    {
+      "id": "atresplayer",
+      "format": "atres-live",
+      "country": "ES",
+      "url": "https://api.atresplayer.com/client/v1/row/live"
     }
   ]
 }
