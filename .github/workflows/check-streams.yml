@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install FFprobe for codec diagnostics
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Check manifests and video fragments
         run: node server/health.mjs
       - uses: actions/upload-artifact@v4
