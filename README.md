@@ -31,7 +31,7 @@ Domain renewal is separate from catalogue refreshes. `.github/workflows/renew.ym
 
 `.github/workflows/update.yml` runs hourly at 17 minutes past the hour (UTC), and can be run manually from GitHub Actions. GitHub may delay scheduled jobs. No paid services or Cloudflare deployment token are required for catalogue refreshes.
 
-The updater reads IPTV-Scraper-Zilla's mixed playlist, iptv-org's Romania and Spain country lists, TDTChannels, Free-TV country lists and the additional Romanian audio playlist configured in sources.json. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
+The updater reads IPTV-Scraper-Zilla's mixed playlist, iptv-org's Romania and Spain country lists, TDTChannels, Free-TV country lists and the additional Romanian audio playlist configured in sources.json. It also checks dearbulut/IPTV Nexus, DuckKota, hmlendea, toporan, Teleonline and dmandache. Nexus country API responses supply every listed alternative for each requested service. Each candidate passes Casa TV’s own media and browser CORS checks before it can become a new backup. It filters by country metadata, channel IDs, and explicit name mappings. Unknown entries in the mixed playlist are excluded. This selects channels from Romania and Spain, rather than all Spanish-language channels worldwide.
 
 [server/selection.mjs](server/selection.mjs) contains the owner's exact channel selection and known service aliases. The selection is applied on every refresh, including cached source data. Quality/source duplicates become alternative streams for one displayed channel. Regional, international, English-language, and numbered sister services are not used as substitutes for a missing requested service. A requested service that later appears in a source is included automatically when its identity matches. The missing list describes catalogue availability, not a successful playback test.
 
@@ -89,6 +89,12 @@ The Android source package uses Gradle 9.6.0, Android Gradle Plugin 9.4.0, Andro
 - https://github.com/LaQuay/TDTChannels
 - https://github.com/Free-TV/IPTV
 - https://github.com/dacian123CH/romanian-iptv
+- https://github.com/dearbulut/iptv
+- https://github.com/DuckKota/iptv
+- https://github.com/hmlendea/iptv-playlist
+- https://github.com/toporan/tvro-m3u
+- https://github.com/teleonline/listas
+- https://github.com/dmandache/my-iptv-playlist
 - https://developer.android.com/media/media3/exoplayer/hello-world
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
