@@ -118,3 +118,9 @@ test('web player preflight and API errors have CORS without bypassing authentica
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');
 });
+
+test('country prefixes in fallback lists preserve the requested channel name', () => {
+  const parsed = parseM3u('#EXTM3U\n#EXTINF:-1,RO: KANAL D\nhttps://media.example/kanal.m3u8\n', { id: 'fallback', country: 'RO' });
+  assert.equal(parsed[0].name, 'KANAL D');
+  assert.equal(parsed[0].key, 'RO:kanal d');
+});
