@@ -122,6 +122,38 @@ export async function auditCatalog(catalog, options = {}) {
   return { report, results };
 }
 
+export function rankCatalog(catalog, results) {
+  const unavailable = [], nativeOnly = [], unverified = [];
+  let sampled = 0, browserSampled = 0;
+  const channels = catalog.channels.flatMap(channel => {
+    const checked = channel.streams.map(stream => ({ ...stream, health: results.get(stream) }));
+    const hardFailure = stream => !stream.health?.ok && /^(?:http-404|http-410|not-a-video-playlist|empty-playlist|not-a-single-channel-playlist|drm-required|invalid-hls-key|invalid-initialization|invalid-media-fragment|unsupported-address|private-address)$/.test(stream.health?.reason || '');
+    const usable = checked.filter(s => !hardFailure(s));
+    const score = s => s.health?.browserCompatible ? 0 : s.health?.ok ? 1 : 2;
+    usable.sort((a, b) => score(a) - score(b));
+    if (!usable.length) {
+      unavailable.push({ name: channel.name, country: channel.country, reasons: [...new Set(checked.map(s => s.health?.reason))] });
+      return [];
+    }
+    const anySample = usable.some(s => s.health?.ok);
+    const anyBrowser = usable.some(s => s.health?.browserCompatible);
+    if (anySample) sampled++;
+    if (anyBrowser) browserSampled++;
+    if (anySample && !anyBrowser) nativeOnly.push({ name: channel.name, country: channel.country });
+    if (!anySample) unverified.push({ name: channel.name, country: channel.country,
+      reasons: [...new Set(usable.map(s => s.health?.reason))] });
+    // Resolved redirect URLs may contain short-lived, location-bound tokens.
+    // Keep the original URL and headers; only the preference order changes.
+    return [{ ...channel, streams: usable.map(({ health, ...stream }) => {
+      const { playbackUrl, ...safe } = health || {};
+      return { ...stream, health: safe };
+    }) }];
+  });
+  return { ...catalog, channels, playback: { checkedAt: new Date().toISOString(), sampled, browserSampled,
+    published: channels.length, unavailable, nativeOnly, unverified,
+    note: 'One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device.' } };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const catalog = JSON.parse(await readFile('public/catalog.json', 'utf8'));
   const { report } = await auditCatalog(catalog);

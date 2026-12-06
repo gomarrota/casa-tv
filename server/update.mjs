@@ -3,6 +3,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseM3u, makeCatalog } from './playlist.mjs';
 import { selectCatalog } from './selection.mjs';
+import { parseTdtMarkdown } from './tdt.mjs';
+import { auditCatalog, rankCatalog } from './health.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = async path => { try { return JSON.parse(await readFile(path, 'utf8')); } catch { return null; } };
@@ -12,7 +14,7 @@ export async function atomicJson(path, data) {
   await rename(path + '.tmp', path);
 }
 
-export async function refresh({ base = root, fetcher = fetch, config } = {}) {
+export async function refresh({ base = root, fetcher = fetch, config, verifyStreams = false, streamFetcher = fetch } = {}) {
   config ||= await readJson(resolve(base, 'server/sources.json'));
   if (!config?.sources?.length) throw new Error('No sources configured');
   const cachePath = resolve(base, '.state/sources.json');
@@ -41,7 +43,7 @@ export async function refresh({ base = root, fetcher = fetch, config } = {}) {
         }
         text = Buffer.concat(chunks).toString('utf8');
       }
-      const entries = parseM3u(text, source);
+      const entries = source.format === 'tdt-markdown' ? parseTdtMarkdown(text, source) : parseM3u(text, source);
       // Avoid replacing a known country list with an empty or corrupt response.
       if (old[source.id]?.entries?.length && entries.length === 0) throw new Error('Source lost all matching channels');
       next[source.id] = { text, entries, etag: response.status === 304 ? old[source.id]?.etag : response.headers.get('etag') || undefined,
@@ -57,9 +59,16 @@ export async function refresh({ base = root, fetcher = fetch, config } = {}) {
   if (!freshCount) throw new Error('No source could be refreshed; keeping the previous catalogue');
   const path = resolve(base, 'public/catalog.json');
   const previous = await readJson(path);
-  const catalog = selectCatalog(makeCatalog(Object.values(next).flatMap(s => s.entries), previous), previous);
+  let catalog = selectCatalog(makeCatalog(Object.values(next).flatMap(s => s.entries), previous), previous);
   if (!catalog.channels.length) throw new Error('No matching channels; previous catalogue preserved');
   catalog.sources = reports;
+  if (verifyStreams) {
+    const { report, results } = await auditCatalog(catalog, { fetcher: streamFetcher });
+    const ranked = rankCatalog(catalog, results);
+    if (!ranked.channels.length) throw new Error('Every stream failed playback checks; previous catalogue preserved');
+    catalog = ranked;
+    await atomicJson(resolve(base, 'status/stream-audit.json'), report);
+  }
   await atomicJson(cachePath, next);
   await atomicJson(path, catalog);
   console.log(`Updated ${catalog.channels.length} channels (${reports.map(r => `${r.id}: ${r.state}, ${r.count}`).join('; ')})`);
@@ -67,5 +76,5 @@ export async function refresh({ base = root, fetcher = fetch, config } = {}) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  refresh().catch(error => { console.error(error.message); process.exitCode = 1; });
+  refresh({ verifyStreams: true }).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
