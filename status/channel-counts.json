@@ -37,6 +37,46 @@
       "id": "extra-ro-audio",
       "state": "fresh",
       "count": 14
+    },
+    {
+      "id": "extra-nexus-ro",
+      "state": "fresh",
+      "count": 252
+    },
+    {
+      "id": "extra-nexus-es",
+      "state": "fresh",
+      "count": 306
+    },
+    {
+      "id": "extra-duck-ro",
+      "state": "fresh",
+      "count": 223
+    },
+    {
+      "id": "extra-duck-es",
+      "state": "fresh",
+      "count": 243
+    },
+    {
+      "id": "extra-hmlendea",
+      "state": "fresh",
+      "count": 152
+    },
+    {
+      "id": "extra-toporan",
+      "state": "fresh",
+      "count": 2
+    },
+    {
+      "id": "extra-teleonline",
+      "state": "fresh",
+      "count": 577
+    },
+    {
+      "id": "extra-dmandache",
+      "state": "fresh",
+      "count": 41
     }
   ],
   "selection": {
@@ -67,7 +107,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T18:40:42.123Z",
+    "checkedAt": "2026-12-06T18:59:05.695Z",
     "sampled": 42,
     "browserSampled": 36,
     "published": 49,
@@ -281,10 +321,6 @@
     "withBackup": [
       {
         "country": "ES",
-        "name": "La 2"
-      },
-      {
-        "country": "ES",
         "name": "TRECE"
       },
       {
@@ -444,6 +480,10 @@
       {
         "country": "ES",
         "name": "La 1"
+      },
+      {
+        "country": "ES",
+        "name": "La 2"
       },
       {
         "country": "ES",
