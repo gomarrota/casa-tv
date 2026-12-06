@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T19:17:21.617Z",
-    "sampled": 41,
-    "browserSampled": 36,
+    "checkedAt": "2026-12-06T19:19:26.214Z",
+    "sampled": 37,
+    "browserSampled": 31,
     "published": 59,
     "unavailable": [
       {
@@ -194,6 +194,10 @@
       {
         "name": "Cinemaraton",
         "country": "RO"
+      },
+      {
+        "name": "AXN",
+        "country": "RO"
       }
     ],
     "unverified": [
@@ -205,10 +209,39 @@
         ]
       },
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AMC",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Diva",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -233,6 +266,13 @@
         ]
       },
       {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Cartoon Network",
         "country": "RO",
         "reasons": [
@@ -240,18 +280,11 @@
         ]
       },
       {
-        "name": "DigiSport 3",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "Antena 3",
         "country": "ES",
         "reasons": [
-          "network-error",
-          "http-403"
+          "http-403",
+          "network-error"
         ]
       },
       {
@@ -364,7 +397,7 @@
       {
         "country": "RO",
         "name": "AXN",
-        "verification": "native player required"
+        "verification": "unverified"
       },
       {
         "country": "RO",
