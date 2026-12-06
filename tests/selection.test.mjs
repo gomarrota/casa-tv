@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { requestedChannels, selectCatalog, publishBackups } from '../server/selection.mjs';
+import { parseM3u } from '../server/playlist.mjs';
 import { refresh } from '../server/update.mjs';
 
 const item = (id, country, tvgId, name = tvgId) => ({ id, key: `${country}:${tvgId}`, country, tvgId,
@@ -88,4 +89,9 @@ test('backups use distinct checked feeds and keep primary IDs stable', () => {
   const single = publishBackups(catalog([item(40, 'RO', 'PROTV.ro')]));
   assert.equal(single.channels.length, 1);
   assert.deepEqual(single.playback.withoutBackup, [{ country: 'RO', name: 'PROTV.ro' }]);
+});
+
+test('a mislabeled PRO TV News feed cannot become a main PRO TV backup', () => {
+  const text = '#EXTM3U\n#EXTINF:-1 tvg-id="PROTV.ro",Pro TV\nhttps://cmero-ott-live.ssl.cdn.cra.cz/channels/cme-ro-voyo-news/playlist.m3u8\n';
+  assert.equal(parseM3u(text, { id: 'test', country: 'RO' }).length, 0);
 });
