@@ -95,3 +95,11 @@ test('a mislabeled PRO TV News feed cannot become a main PRO TV backup', () => {
   const text = '#EXTM3U\n#EXTINF:-1 tvg-id="PROTV.ro",Pro TV\nhttps://cmero-ott-live.ssl.cdn.cra.cz/channels/cme-ro-voyo-news/playlist.m3u8\n';
   assert.equal(parseM3u(text, { id: 'test', country: 'RO' }).length, 0);
 });
+
+test('unverified backups remain labeled for owner review after checked feeds are preferred', () => {
+  const channel = item(50, 'RO', 'KanalD.ro', 'Kanal D');
+  channel.streams.push({ url: 'https://other.example/live.m3u8', health: { ok: false, reason: 'http-403' } });
+  const result = publishBackups(catalog([channel]));
+  assert.equal(result.channels.length, 2);
+  assert.equal(result.playback.withBackup[0].verification, 'unverified');
+});

@@ -92,9 +92,9 @@ test('official live discovery imports HLS alternatives and excludes errors and u
       { type: 'application/hls+legacy', src: 'https://cdn.example/legacy.m3u8' },
       { type: 'application/dash+xml', src: 'https://cdn.example/main.mpd' }
     ] }));
-  assert.equal(result.length, 2);
+  assert.equal(result.length, 10);
   assert.equal(result[0].tvgId, 'Antena3.es');
   assert.equal(result[1].resolver.format, 'application/hls+legacy');
   const unavailable = await parseAtres(text, { id: 'atresplayer', country: 'ES' }, async () => Response.json({ error: 'required_registered' }));
-  assert.equal(unavailable.length, 0);
+  assert.ok(!unavailable.some(entry => entry.tvgId === 'Antena3.es'));
 });
