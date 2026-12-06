@@ -1,8 +1,13 @@
 {
   "date": "2026-12-06",
-  "romania": 38,
-  "spain": 19,
+  "romania": 36,
+  "spain": 16,
   "sources": [
+    {
+      "id": "tdtchannels",
+      "state": "fresh",
+      "count": 546
+    },
     {
       "id": "zilla",
       "state": "fresh",
@@ -11,29 +16,28 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 262
+      "count": 265
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 304
+      "count": 311
     }
   ],
   "selection": {
     "requested": 80,
-    "available": 57,
+    "available": 60,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 38,
+        "available": 39,
         "missing": [
-          "Pro Cinema",
           "Film Mania"
         ]
       },
       "ES": {
         "requested": 40,
-        "available": 19,
+        "available": 21,
         "missing": [
           "Antena 3",
           "Telecinco",
@@ -50,14 +54,154 @@
           "TEN",
           "Aragón TV",
           "Canal Sur",
-          "TVG",
           "TPA",
-          "Canal Extremadura TV",
           "DAZN LaLiga",
           "LaLiga TV por M+",
           "Movistar Plus+"
         ]
       }
     }
+  },
+  "playback": {
+    "checkedAt": "2026-12-06T00:14:05.337Z",
+    "sampled": 45,
+    "browserSampled": 39,
+    "published": 52,
+    "unavailable": [
+      {
+        "name": "Antena 1",
+        "country": "RO",
+        "reasons": [
+          "http-404"
+        ]
+      },
+      {
+        "name": "Antena Stars",
+        "country": "RO",
+        "reasons": [
+          "http-404"
+        ]
+      },
+      {
+        "name": "Happy Channel",
+        "country": "RO",
+        "reasons": [
+          "http-404"
+        ]
+      },
+      {
+        "name": "La Séptima",
+        "country": "ES",
+        "reasons": [
+          "not-a-video-playlist"
+        ]
+      },
+      {
+        "name": "Nova",
+        "country": "ES",
+        "reasons": [
+          "http-404"
+        ]
+      },
+      {
+        "name": "Mega",
+        "country": "ES",
+        "reasons": [
+          "http-404"
+        ]
+      },
+      {
+        "name": "ETB2",
+        "country": "ES",
+        "reasons": [
+          "drm-required"
+        ]
+      },
+      {
+        "name": "Castilla-La Mancha Media",
+        "country": "ES",
+        "reasons": [
+          "http-404"
+        ]
+      }
+    ],
+    "nativeOnly": [
+      {
+        "name": "Realitatea Plus",
+        "country": "RO"
+      },
+      {
+        "name": "Pro Cinema",
+        "country": "RO"
+      },
+      {
+        "name": "Digi 24",
+        "country": "RO"
+      },
+      {
+        "name": "Prima TV",
+        "country": "RO"
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO"
+      },
+      {
+        "name": "Kanal D2",
+        "country": "RO"
+      }
+    ],
+    "unverified": [
+      {
+        "name": "DigiSport 1",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "AMC",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "AXN Black",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "DigiSport 2",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Discovery",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Cartoon Network",
+        "country": "RO",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Boing",
+        "country": "ES",
+        "reasons": [
+          "network-error"
+        ]
+      }
+    ],
+    "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device."
   }
 }
