@@ -51,7 +51,9 @@ test('dashboard-deployed Worker reads and caches the published catalogue', async
   let calls = 0;
   globalThis.fetch = async address => {
     calls++;
-    assert.equal(address, 'https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json');
+    const url = new URL(address);
+    assert.equal(url.origin + url.pathname, 'https://raw.githubusercontent.com/gomarrota/casa-tv/main/public/catalog.json');
+    assert.equal(Number(url.searchParams.get('_casa_refresh')), Math.floor(Date.now() / 120000));
     return Response.json(catalog);
   };
   try {
