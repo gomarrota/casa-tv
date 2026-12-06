@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { requestedChannels, selectCatalog } from '../server/selection.mjs';
+import { requestedChannels, selectCatalog, publishBackups } from '../server/selection.mjs';
 import { refresh } from '../server/update.mjs';
 
 const item = (id, country, tvgId, name = tvgId) => ({ id, key: `${country}:${tvgId}`, country, tvgId,
@@ -69,4 +69,23 @@ test('successive automatic refreshes and cached fallback keep the requested-only
     assert.deepEqual(published.channels.map(c => c.name), ['Pro TV', 'La 1']);
     assert.ok(published.selection.byCountry.RO.missing.includes('Film Mania'));
   } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('backups use distinct checked feeds and keep primary IDs stable', () => {
+  const original = item(30, 'ES', 'La2.es', 'La 2');
+  original.streams = [
+    { url: 'https://one.example/live.m3u8?token=first' },
+    { url: 'https://one.example/live.m3u8?token=other', health: { browserCompatible: true } },
+    { url: 'https://blocked.example/live.m3u8', health: { browserCompatible: false } },
+    { url: 'https://two.example/live.m3u8', health: { browserCompatible: true } }
+  ];
+  const result = publishBackups(catalog([original]));
+  assert.equal(result.channels[0], original);
+  assert.equal(result.channels[1].backupOf, 30);
+  assert.equal(result.channels[1].streams[0].url, 'https://two.example/live.m3u8');
+  assert.equal(result.channels[1].name, 'La 2 (Backup)');
+  assert.equal(publishBackups(catalog([original])).channels[1].id, result.channels[1].id);
+  const single = publishBackups(catalog([item(40, 'RO', 'PROTV.ro')]));
+  assert.equal(single.channels.length, 1);
+  assert.deepEqual(single.playback.withoutBackup, [{ country: 'RO', name: 'PROTV.ro' }]);
 });
