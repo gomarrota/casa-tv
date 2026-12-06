@@ -73,15 +73,12 @@ export const requestedChannels = {
     channel('Teledeporte', ['Teledeporte.es', 'ESBC410000577']),
     channel('Real Madrid TV', ['RealMadridTV.es', 'ES3500003JZ']),
     channel('Clan', ['Clan.es']),
-    channel('TV3', ['TV3.es']),
     channel('Aragón TV'),
     channel('Canal Sur'),
     channel('ETB2', ['ETB2.es']),
-    channel('TVG'),
     channel('Telemadrid', ['Telemadrid.es', 'ES300030ZT']),
     channel('Castilla-La Mancha Media', ['CMMTV.es'], ['CMM TV', 'CMM', 'Castilla La Mancha Television']),
     channel('TPA', [], ['TPA 7']),
-    channel('Canal Extremadura TV', [], ['Canal Extremadura']),
     channel('DAZN LaLiga'),
     channel('LaLiga TV por M+', [], ['M+ LaLiga TV', 'LaLiga TV por Movistar Plus+']),
     channel('Movistar Plus+')
@@ -148,7 +145,13 @@ export function publishBackups(catalog) {
       const url = new URL(stream.url);
       return url.host !== primary.host || url.pathname !== primary.pathname;
     });
-    const backup = candidates.find(s => new URL(s.url).host !== primary.host) || candidates[0];
+    const broadcaster = candidates.find(s => {
+      const url = new URL(s.url);
+      if (channel.name === 'Real Madrid TV') return url.hostname === 'rmtv.akamaized.net' && url.pathname.includes('/rmtv-es-web/');
+      if (channel.name === 'La 2') return url.hostname === 'rtvelivestream.rtve.es';
+      return false;
+    });
+    const backup = broadcaster || candidates.find(s => new URL(s.url).host !== primary.host) || candidates[0];
     const label = { country: channel.country, name: channel.name };
     if (!backup) { withoutBackup.push(label); continue; }
     const key = channel.key + ':backup';

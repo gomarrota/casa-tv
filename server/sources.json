@@ -1,8 +1,39 @@
 {
   "sources": [
-    { "id": "tdtchannels", "url": "https://raw.githubusercontent.com/LaQuay/TDTChannels/master/TELEVISION.md", "country": "ES", "format": "tdt-markdown" },
-    { "id": "zilla", "url": "https://raw.githubusercontent.com/abusaeeidx/IPTV-Scraper-Zilla/main/combined-playlist.m3u" },
-    { "id": "romania", "url": "https://iptv-org.github.io/iptv/countries/ro.m3u", "country": "RO" },
-    { "id": "spain", "url": "https://iptv-org.github.io/iptv/countries/es.m3u", "country": "ES" }
+    {
+      "id": "tdtchannels",
+      "url": "https://raw.githubusercontent.com/LaQuay/TDTChannels/master/TELEVISION.md",
+      "country": "ES",
+      "format": "tdt-markdown"
+    },
+    {
+      "id": "zilla",
+      "url": "https://raw.githubusercontent.com/abusaeeidx/IPTV-Scraper-Zilla/main/combined-playlist.m3u"
+    },
+    {
+      "id": "romania",
+      "url": "https://iptv-org.github.io/iptv/countries/ro.m3u",
+      "country": "RO"
+    },
+    {
+      "id": "spain",
+      "url": "https://iptv-org.github.io/iptv/countries/es.m3u",
+      "country": "ES"
+    },
+    {
+      "id": "extra-romania",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_romania.m3u8",
+      "country": "RO"
+    },
+    {
+      "id": "extra-spain",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_spain.m3u8",
+      "country": "ES"
+    },
+    {
+      "id": "extra-ro-audio",
+      "url": "https://raw.githubusercontent.com/dacian123CH/romanian-iptv/main/Romania_RO_Audio_MASTER.m3u",
+      "country": "RO"
+    }
   ]
 }
