@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "romania": 36,
-  "spain": 16,
+  "spain": 15,
   "sources": [
     {
       "id": "tdtchannels",
@@ -25,8 +25,8 @@
     }
   ],
   "selection": {
-    "requested": 80,
-    "available": 60,
+    "requested": 79,
+    "available": 59,
     "byCountry": {
       "RO": {
         "requested": 40,
@@ -36,8 +36,8 @@
         ]
       },
       "ES": {
-        "requested": 40,
-        "available": 21,
+        "requested": 39,
+        "available": 20,
         "missing": [
           "Antena 3",
           "Telecinco",
@@ -63,10 +63,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T04:03:05.536Z",
-    "sampled": 40,
-    "browserSampled": 33,
-    "published": 52,
+    "checkedAt": "2026-12-06T13:31:32.631Z",
+    "sampled": 43,
+    "browserSampled": 37,
+    "published": 51,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -149,10 +149,6 @@
       {
         "name": "Kanal D2",
         "country": "RO"
-      },
-      {
-        "name": "AXN",
-        "country": "RO"
       }
     ],
     "unverified": [
@@ -164,38 +160,10 @@
         ]
       },
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "AMC",
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Minimax",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -220,17 +188,17 @@
         ]
       },
       {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Cartoon Network",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -241,6 +209,214 @@
         ]
       }
     ],
-    "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device."
+    "note": "One fragment sampled from a GitHub runner. Regional restrictions and decoder compatibility may differ on the viewing device.",
+    "withBackup": [
+      {
+        "country": "ES",
+        "name": "La 2"
+      },
+      {
+        "country": "ES",
+        "name": "TRECE"
+      },
+      {
+        "country": "ES",
+        "name": "Canal 24 Horas"
+      },
+      {
+        "country": "ES",
+        "name": "Real Madrid TV"
+      },
+      {
+        "country": "ES",
+        "name": "Clan"
+      }
+    ],
+    "withoutBackup": [
+      {
+        "country": "RO",
+        "name": "Pro TV"
+      },
+      {
+        "country": "RO",
+        "name": "Kanal D"
+      },
+      {
+        "country": "RO",
+        "name": "Romania TV"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 1"
+      },
+      {
+        "country": "RO",
+        "name": "Antena 3 CNN"
+      },
+      {
+        "country": "RO",
+        "name": "Realitatea Plus"
+      },
+      {
+        "country": "RO",
+        "name": "Film Cafe"
+      },
+      {
+        "country": "RO",
+        "name": "Pro Cinema"
+      },
+      {
+        "country": "RO",
+        "name": "Digi 24"
+      },
+      {
+        "country": "RO",
+        "name": "AMC"
+      },
+      {
+        "country": "RO",
+        "name": "Prima TV"
+      },
+      {
+        "country": "RO",
+        "name": "National TV"
+      },
+      {
+        "country": "RO",
+        "name": "Prima Sport 1"
+      },
+      {
+        "country": "RO",
+        "name": "Diva"
+      },
+      {
+        "country": "RO",
+        "name": "TVR 1"
+      },
+      {
+        "country": "RO",
+        "name": "B1TV"
+      },
+      {
+        "country": "RO",
+        "name": "TVR 2"
+      },
+      {
+        "country": "RO",
+        "name": "Cinemaraton"
+      },
+      {
+        "country": "RO",
+        "name": "Kanal D2"
+      },
+      {
+        "country": "RO",
+        "name": "AXN"
+      },
+      {
+        "country": "RO",
+        "name": "Favorit TV"
+      },
+      {
+        "country": "RO",
+        "name": "Acasa"
+      },
+      {
+        "country": "RO",
+        "name": "Disney Junior"
+      },
+      {
+        "country": "RO",
+        "name": "Minimax"
+      },
+      {
+        "country": "RO",
+        "name": "ETNO"
+      },
+      {
+        "country": "RO",
+        "name": "AXN Black"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 2"
+      },
+      {
+        "country": "RO",
+        "name": "TraLaLa TV"
+      },
+      {
+        "country": "RO",
+        "name": "Discovery"
+      },
+      {
+        "country": "RO",
+        "name": "AXN White"
+      },
+      {
+        "country": "RO",
+        "name": "Cartoon Network"
+      },
+      {
+        "country": "RO",
+        "name": "Acasa Gold"
+      },
+      {
+        "country": "RO",
+        "name": "Warner TV"
+      },
+      {
+        "country": "RO",
+        "name": "History"
+      },
+      {
+        "country": "RO",
+        "name": "TVR Info"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3"
+      },
+      {
+        "country": "ES",
+        "name": "La 1"
+      },
+      {
+        "country": "ES",
+        "name": "DMAX"
+      },
+      {
+        "country": "ES",
+        "name": "Squirrel"
+      },
+      {
+        "country": "ES",
+        "name": "Squirrel Dos"
+      },
+      {
+        "country": "ES",
+        "name": "Boing"
+      },
+      {
+        "country": "ES",
+        "name": "Teledeporte"
+      },
+      {
+        "country": "ES",
+        "name": "TV3"
+      },
+      {
+        "country": "ES",
+        "name": "TVG"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid"
+      },
+      {
+        "country": "ES",
+        "name": "Canal Extremadura TV"
+      }
+    ]
   }
 }
