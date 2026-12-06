@@ -35,6 +35,8 @@ The updater reads IPTV-Scraper-Zilla's mixed playlist plus iptv-org's Romania an
 
 [server/selection.mjs](server/selection.mjs) contains the owner's exact channel selection and known service aliases. The selection is applied on every refresh, including cached source data. Quality/source duplicates become alternative streams for one displayed channel. Regional, international, English-language, and numbered sister services are not used as substitutes for a missing requested service. A requested service that later appears in a source is included automatically when its identity matches. The missing list describes catalogue availability, not a successful playback test.
 
+Each hourly update also checks HLS manifests and a small media-fragment sample, then puts streams passing Blink-origin CORS checks first. Definite 404/410, invalid media and unsupported DRM links are removed; 403 and network failures remain flagged because a remote runner cannot determine whether a stream works in the viewer's region. [status/stream-audit.json](status/stream-audit.json) records the checks; `playback` in the counts report distinguishes unavailable, unverified and native-only services. A sample is not a decoder test. TDTChannels' published official HLS links provide additional Spanish alternatives. The API gives third-party players stable Casa TV `.m3u8` playback URLs while the custom Android app keeps access to the stream alternatives and required headers.
+
 Entries with the same identity share a stable numeric stream ID and retain alternative URLs. Failed sources keep their last successful snapshot when available. If every source fails, the workflow leaves the previous published catalogue in place.
 
 The workflow publishes `public/catalog.json` and `status/channel-counts.json`. The Worker reads the public catalogue and caches it briefly. Catalogue updates require no code redeployment. The public catalogue contains upstream public stream links; the private Xtream password is not part of it. The Worker itself requires authentication before returning playlists or playback redirects.
@@ -78,6 +80,7 @@ The Android source package uses Gradle 9.6.0, Android Gradle Plugin 9.4.0, Andro
 
 - https://github.com/abusaeeidx/IPTV-Scraper-Zilla
 - https://github.com/iptv-org/iptv
+- https://github.com/LaQuay/TDTChannels
 - https://developer.android.com/media/media3/exoplayer/hello-world
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
