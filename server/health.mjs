@@ -162,4 +162,27 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const sampled = report.channels.filter(c => c.streams.some(s => s.ok)).length;
   const browser = report.channels.filter(c => c.streams.some(s => s.browserCompatible)).length;
   console.log(`SUMMARY: ${sampled}/${report.channels.length} have a responsive media sample; ${browser} also passed Blink-origin CORS checks.`);
+  const { spawnSync } = await import('node:child_process');
+  const ffprobe = spawnSync('ffprobe', ['-version'], { encoding: 'utf8', timeout: 5000 });
+  console.log(`FFPROBE_AVAILABLE: ${ffprobe.status === 0}`);
+  if (ffprobe.status === 0) for (const name of ['Pro TV', 'AXN', 'TVR 1']) {
+    const stream = catalog.channels.find(c => c.name === name)?.streams[0];
+    if (!stream) continue;
+    const headers = Object.entries(stream.headers || {}).map(([k, v]) => `${k}: ${v}\r\n`).join('');
+    const probe = spawnSync('ffprobe', ['-v', 'error', '-rw_timeout', '8000000',
+      ...(headers ? ['-headers', headers] : []), '-user_agent', browserAgent,
+      '-show_entries', 'stream=codec_name,codec_type,width,height', '-of', 'json', stream.url],
+    { encoding: 'utf8', timeout: 15000, maxBuffer: 1048576 });
+    let streams = []; try { streams = JSON.parse(probe.stdout).streams || []; } catch {}
+    console.log(`CODECS ${name}: ${JSON.stringify({ status: probe.status, streams })}`);
+  }
+  // Read only the player's public bundle; never execute third-party code here.
+  try {
+    const response = await fetch('http://webtv.iptvblinkplayer.com/static/js/main.fbeb6aa4.js', { signal: AbortSignal.timeout(15000) });
+    const code = await response.text();
+    if (response.ok && code.length < 10000000) for (const term of ['direct_source', 'container_extension', 'application/x-mpegURL']) {
+      const position = code.indexOf(term);
+      console.log(`BLINK_CODE ${term}: ${position < 0 ? 'not found' : code.slice(Math.max(0, position - 250), position + 550)}`);
+    }
+  } catch { console.log('BLINK_CODE: public bundle could not be retrieved'); }
 }

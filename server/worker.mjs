@@ -82,7 +82,7 @@ async function handleRequest(request, env) {
     return json(channels.filter(c => !category || c.categoryId === category).map((c, i) => ({
       num: i + 1, name: c.name, stream_type: 'live', stream_id: c.id, stream_icon: c.logo || '',
       epg_channel_id: c.tvgId || '', added: '0', category_id: c.categoryId, category_ids: [Number(c.categoryId)],
-      custom_sid: '', tv_archive: 0, direct_source: c.streams[0].url, tv_archive_duration: 0,
+      custom_sid: '', tv_archive: 0, direct_source: playUrl(c), tv_archive_duration: 0,
       container_extension: 'm3u8', casa_key: c.key, casa_streams: c.streams
     })));
   }
