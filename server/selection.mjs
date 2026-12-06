@@ -146,7 +146,7 @@ export function publishBackups(catalog) {
       const url = new URL(stream.url);
       return url.host !== primary.host || url.pathname !== primary.pathname || JSON.stringify(stream.resolver) !== JSON.stringify(channel.streams[0].resolver);
     });
-    const score = stream => stream.health?.browserCompatible ? 0 : stream.health?.ok ? 1 : 2;
+    const score = stream => stream.health?.browserCompatible ? 0 : stream.health?.ok ? 1 : stream.resolver?.provider === 'atresplayer' ? 2 : 3;
     candidates.sort((a, b) => score(a) - score(b));
     const preferred = candidates.filter(stream => score(stream) === score(candidates[0]));
     const broadcaster = preferred.find(s => {

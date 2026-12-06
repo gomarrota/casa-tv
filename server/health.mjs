@@ -131,7 +131,7 @@ export function rankCatalog(catalog, results) {
     const checked = channel.streams.map(stream => ({ ...stream, health: results.get(stream) }));
     const hardFailure = stream => !stream.health?.ok && /^(?:http-400|http-401|http-404|http-410|not-a-video-playlist|empty-playlist|not-a-single-channel-playlist|drm-required|invalid-hls-key|invalid-initialization|invalid-media-fragment|unsupported-address|private-address)$/.test(stream.health?.reason || '');
     const usable = checked.filter(s => !hardFailure(s));
-    const score = s => s.health?.browserCompatible ? 0 : s.health?.ok ? 1 : 2;
+    const score = s => s.health?.browserCompatible ? 0 : s.health?.ok ? 1 : s.resolver?.provider === 'atresplayer' ? 2 : 3;
     usable.sort((a, b) => score(a) - score(b));
     if (!usable.length) {
       unavailable.push({ name: channel.name, country: channel.country, reasons: [...new Set(checked.map(s => s.health?.reason))] });
