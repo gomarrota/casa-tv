@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-07T03:33:11.177Z",
-    "sampled": 41,
-    "browserSampled": 36,
+    "checkedAt": "2026-12-07T15:28:35.607Z",
+    "sampled": 42,
+    "browserSampled": 37,
     "published": 59,
     "unavailable": [
       {
@@ -237,13 +237,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "DigiSport 3",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -388,7 +381,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
