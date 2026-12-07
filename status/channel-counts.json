@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "romania": 36,
   "spain": 23,
   "sources": [
     {
       "id": "tdtchannels",
       "state": "fresh",
-      "count": 546
+      "count": 545
     },
     {
       "id": "zilla",
@@ -21,7 +21,7 @@
     {
       "id": "spain",
       "state": "fresh",
-      "count": 311
+      "count": 316
     },
     {
       "id": "extra-romania",
@@ -56,7 +56,7 @@
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 243
+      "count": 248
     },
     {
       "id": "extra-hmlendea",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-06T21:55:34.775Z",
-    "sampled": 42,
-    "browserSampled": 37,
+    "checkedAt": "2026-12-07T03:33:11.177Z",
+    "sampled": 41,
+    "browserSampled": 36,
     "published": 59,
     "unavailable": [
       {
@@ -237,6 +237,13 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
