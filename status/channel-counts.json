@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "romania": 36,
   "spain": 23,
   "sources": [
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 265
+      "count": 263
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 316
+      "count": 322
     },
     {
       "id": "extra-romania",
@@ -46,17 +46,17 @@
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 313
+      "count": 318
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 223
+      "count": 221
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 248
+      "count": 254
     },
     {
       "id": "extra-hmlendea",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-07T15:28:35.607Z",
-    "sampled": 42,
-    "browserSampled": 37,
+    "checkedAt": "2026-12-08T05:05:11.672Z",
+    "sampled": 38,
+    "browserSampled": 32,
     "published": 59,
     "unavailable": [
       {
@@ -194,6 +194,10 @@
       {
         "name": "Cinemaraton",
         "country": "RO"
+      },
+      {
+        "name": "AXN",
+        "country": "RO"
       }
     ],
     "unverified": [
@@ -209,6 +213,21 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -233,10 +252,24 @@
         ]
       },
       {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Cartoon Network",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -351,13 +384,8 @@
       },
       {
         "country": "RO",
-        "name": "Kanal D2",
-        "verification": "native player required"
-      },
-      {
-        "country": "RO",
         "name": "AXN",
-        "verification": "native player required"
+        "verification": "unverified"
       },
       {
         "country": "RO",
@@ -381,8 +409,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -475,6 +502,10 @@
       {
         "country": "RO",
         "name": "Cinemaraton"
+      },
+      {
+        "country": "RO",
+        "name": "Kanal D2"
       },
       {
         "country": "RO",
