@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "romania": 36,
   "spain": 23,
   "sources": [
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 263
+      "count": 265
     },
     {
       "id": "spain",
@@ -41,17 +41,17 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 255
+      "count": 253
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 318
+      "count": 324
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 221
+      "count": 219
     },
     {
       "id": "extra-duck-es",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-08T16:46:37.061Z",
-    "sampled": 41,
-    "browserSampled": 35,
+    "checkedAt": "2026-12-09T02:39:45.860Z",
+    "sampled": 45,
+    "browserSampled": 39,
     "published": 59,
     "unavailable": [
       {
@@ -202,28 +202,7 @@
     ],
     "unverified": [
       {
-        "name": "DigiSport 1",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
         "name": "AMC",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "AXN Black",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "DigiSport 2",
         "country": "RO",
         "reasons": [
           "http-403"
@@ -241,13 +220,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "DigiSport 3",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -347,23 +319,16 @@
       },
       {
         "country": "RO",
-        "name": "Digi 24",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
         "name": "Prima Sport 1",
         "verification": "unverified"
       },
       {
         "country": "RO",
-        "name": "TVR 1",
-        "verification": "unverified"
+        "name": "TVR 1"
       },
       {
         "country": "RO",
-        "name": "TVR 2",
-        "verification": "unverified"
+        "name": "TVR 2"
       },
       {
         "country": "RO",
@@ -374,6 +339,10 @@
         "country": "RO",
         "name": "Disney Junior",
         "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3"
       },
       {
         "country": "ES",
@@ -461,6 +430,10 @@
       },
       {
         "country": "RO",
+        "name": "Digi 24"
+      },
+      {
+        "country": "RO",
         "name": "AMC"
       },
       {
@@ -542,10 +515,6 @@
       {
         "country": "RO",
         "name": "TVR Info"
-      },
-      {
-        "country": "RO",
-        "name": "DigiSport 3"
       },
       {
         "country": "ES",
