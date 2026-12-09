@@ -112,8 +112,8 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-09T02:39:45.860Z",
-    "sampled": 45,
+    "checkedAt": "2026-12-09T16:51:12.833Z",
+    "sampled": 44,
     "browserSampled": 39,
     "published": 59,
     "unavailable": [
@@ -188,10 +188,6 @@
         "country": "RO"
       },
       {
-        "name": "Prima TV",
-        "country": "RO"
-      },
-      {
         "name": "Cinemaraton",
         "country": "RO"
       },
@@ -206,6 +202,13 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Prima TV",
+        "country": "RO",
+        "reasons": [
+          "network-error"
         ]
       },
       {
