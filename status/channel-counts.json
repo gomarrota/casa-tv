@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-09",
-  "romania": 36,
+  "date": "2026-12-10",
+  "romania": 34,
   "spain": 23,
   "sources": [
     {
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 265
+      "count": 252
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 322
+      "count": 310
     },
     {
       "id": "extra-romania",
@@ -41,22 +41,22 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 253
+      "count": 257
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 324
+      "count": 325
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 219
+      "count": 210
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 254
+      "count": 244
     },
     {
       "id": "extra-hmlendea",
@@ -86,13 +86,15 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 67,
+    "available": 65,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 39,
+        "available": 37,
         "missing": [
-          "Film Mania"
+          "AMC",
+          "Film Mania",
+          "Cartoon Network"
         ]
       },
       "ES": {
@@ -112,10 +114,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-09T16:51:12.833Z",
-    "sampled": 44,
-    "browserSampled": 39,
-    "published": 59,
+    "checkedAt": "2026-12-10T06:55:01.102Z",
+    "sampled": 41,
+    "browserSampled": 35,
+    "published": 57,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -194,18 +196,29 @@
       {
         "name": "Kanal D2",
         "country": "RO"
+      },
+      {
+        "name": "Boing",
+        "country": "ES"
       }
     ],
     "unverified": [
       {
-        "name": "AMC",
+        "name": "Pro TV",
         "country": "RO",
         "reasons": [
-          "http-403"
+          "network-error"
         ]
       },
       {
         "name": "Prima TV",
+        "country": "RO",
+        "reasons": [
+          "network-error"
+        ]
+      },
+      {
+        "name": "Prima Sport 1",
         "country": "RO",
         "reasons": [
           "network-error"
@@ -219,10 +232,17 @@
         ]
       },
       {
-        "name": "Cartoon Network",
+        "name": "Warner TV",
         "country": "RO",
         "reasons": [
-          "http-403"
+          "network-error"
+        ]
+      },
+      {
+        "name": "History",
+        "country": "RO",
+        "reasons": [
+          "network-error"
         ]
       },
       {
@@ -290,13 +310,6 @@
         ]
       },
       {
-        "name": "Boing",
-        "country": "ES",
-        "reasons": [
-          "network-error"
-        ]
-      },
-      {
         "name": "Aragón TV",
         "country": "ES",
         "reasons": [
@@ -322,11 +335,6 @@
       },
       {
         "country": "RO",
-        "name": "Prima Sport 1",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
         "name": "TVR 1"
       },
       {
@@ -345,7 +353,13 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 3"
+        "name": "Discovery",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -364,8 +378,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -437,15 +450,15 @@
       },
       {
         "country": "RO",
-        "name": "AMC"
-      },
-      {
-        "country": "RO",
         "name": "Prima TV"
       },
       {
         "country": "RO",
         "name": "National TV"
+      },
+      {
+        "country": "RO",
+        "name": "Prima Sport 1"
       },
       {
         "country": "RO",
@@ -493,15 +506,7 @@
       },
       {
         "country": "RO",
-        "name": "Discovery"
-      },
-      {
-        "country": "RO",
         "name": "AXN White"
-      },
-      {
-        "country": "RO",
-        "name": "Cartoon Network"
       },
       {
         "country": "RO",
