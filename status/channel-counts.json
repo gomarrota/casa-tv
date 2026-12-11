@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "romania": 34,
   "spain": 23,
   "sources": [
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 252
+      "count": 251
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 310
+      "count": 319
     },
     {
       "id": "extra-romania",
@@ -41,12 +41,12 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 257
+      "count": 247
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 325
+      "count": 311
     },
     {
       "id": "extra-duck-ro",
@@ -114,9 +114,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-10T06:55:01.102Z",
-    "sampled": 41,
-    "browserSampled": 35,
+    "checkedAt": "2026-12-11T00:15:12.993Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 57,
     "unavailable": [
       {
@@ -178,19 +178,15 @@
     ],
     "nativeOnly": [
       {
+        "name": "Kanal D",
+        "country": "RO"
+      },
+      {
         "name": "Realitatea Plus",
         "country": "RO"
       },
       {
-        "name": "Pro Cinema",
-        "country": "RO"
-      },
-      {
         "name": "Digi 24",
-        "country": "RO"
-      },
-      {
-        "name": "Cinemaraton",
         "country": "RO"
       },
       {
@@ -204,10 +200,10 @@
     ],
     "unverified": [
       {
-        "name": "Pro TV",
+        "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
-          "network-error"
+          "http-403"
         ]
       },
       {
@@ -218,10 +214,10 @@
         ]
       },
       {
-        "name": "Prima Sport 1",
+        "name": "Cinemaraton",
         "country": "RO",
         "reasons": [
-          "network-error"
+          "http-403"
         ]
       },
       {
@@ -229,20 +225,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Warner TV",
-        "country": "RO",
-        "reasons": [
-          "network-error"
-        ]
-      },
-      {
-        "name": "History",
-        "country": "RO",
-        "reasons": [
-          "network-error"
         ]
       },
       {
@@ -321,10 +303,6 @@
     "withBackup": [
       {
         "country": "RO",
-        "name": "Kanal D"
-      },
-      {
-        "country": "RO",
         "name": "Romania TV",
         "verification": "unverified"
       },
@@ -349,11 +327,6 @@
       {
         "country": "RO",
         "name": "Disney Junior",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
-        "name": "Discovery",
         "verification": "unverified"
       },
       {
@@ -430,6 +403,10 @@
       },
       {
         "country": "RO",
+        "name": "Kanal D"
+      },
+      {
+        "country": "RO",
         "name": "DigiSport 1"
       },
       {
@@ -503,6 +480,10 @@
       {
         "country": "RO",
         "name": "TraLaLa TV"
+      },
+      {
+        "country": "RO",
+        "name": "Discovery"
       },
       {
         "country": "RO",
