@@ -11,7 +11,7 @@
     {
       "id": "zilla",
       "state": "fresh",
-      "count": 130
+      "count": 131
     },
     {
       "id": "romania",
@@ -51,12 +51,12 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 210
+      "count": 209
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 244
+      "count": 253
     },
     {
       "id": "extra-hmlendea",
@@ -114,7 +114,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-11T00:15:12.993Z",
+    "checkedAt": "2026-12-11T15:21:11.669Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 57,
