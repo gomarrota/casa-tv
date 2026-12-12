@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "romania": 34,
   "spain": 23,
   "sources": [
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 251
+      "count": 245
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 319
+      "count": 291
     },
     {
       "id": "extra-romania",
@@ -51,12 +51,12 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 209
+      "count": 203
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 253
+      "count": 229
     },
     {
       "id": "extra-hmlendea",
@@ -114,7 +114,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-11T15:21:11.669Z",
+    "checkedAt": "2026-12-12T08:14:52.805Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 57,
@@ -378,11 +378,6 @@
       },
       {
         "country": "ES",
-        "name": "Squirrel",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
         "name": "Teledeporte",
         "verification": "unverified"
       },
@@ -524,6 +519,10 @@
       {
         "country": "ES",
         "name": "Divinity"
+      },
+      {
+        "country": "ES",
+        "name": "Squirrel"
       },
       {
         "country": "ES",
