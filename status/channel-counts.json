@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-12",
-  "romania": 34,
+  "date": "2026-12-13",
+  "romania": 33,
   "spain": 23,
   "sources": [
     {
@@ -41,12 +41,12 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 247
+      "count": 246
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 311
+      "count": 296
     },
     {
       "id": "extra-duck-ro",
@@ -71,12 +71,12 @@
     {
       "id": "extra-teleonline",
       "state": "fresh",
-      "count": 577
+      "count": 580
     },
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 41
+      "count": 40
     },
     {
       "id": "atresplayer",
@@ -86,12 +86,13 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 65,
+    "available": 64,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 37,
+        "available": 36,
         "missing": [
+          "DigiSport 1",
           "AMC",
           "Film Mania",
           "Cartoon Network"
@@ -114,10 +115,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-12T08:14:52.805Z",
-    "sampled": 43,
-    "browserSampled": 38,
-    "published": 57,
+    "checkedAt": "2026-12-13T00:14:16.212Z",
+    "sampled": 42,
+    "browserSampled": 37,
+    "published": 56,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -351,7 +352,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -378,6 +380,11 @@
       },
       {
         "country": "ES",
+        "name": "Squirrel",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
         "name": "Teledeporte",
         "verification": "unverified"
       },
@@ -399,10 +406,6 @@
       {
         "country": "RO",
         "name": "Kanal D"
-      },
-      {
-        "country": "RO",
-        "name": "DigiSport 1"
       },
       {
         "country": "RO",
@@ -519,10 +522,6 @@
       {
         "country": "ES",
         "name": "Divinity"
-      },
-      {
-        "country": "ES",
-        "name": "Squirrel"
       },
       {
         "country": "ES",
