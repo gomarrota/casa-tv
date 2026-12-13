@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "romania": 33,
+  "romania": 34,
   "spain": 23,
   "sources": [
     {
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 245
+      "count": 252
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 291
+      "count": 314
     },
     {
       "id": "extra-romania",
@@ -41,22 +41,22 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 246
+      "count": 240
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 296
+      "count": 295
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 203
+      "count": 209
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 229
+      "count": 252
     },
     {
       "id": "extra-hmlendea",
@@ -86,15 +86,14 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 64,
+    "available": 65,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 36,
+        "available": 37,
         "missing": [
           "DigiSport 1",
           "AMC",
-          "Film Mania",
           "Cartoon Network"
         ]
       },
@@ -115,10 +114,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-13T00:14:16.212Z",
+    "checkedAt": "2026-12-13T13:33:58.980Z",
     "sampled": 42,
     "browserSampled": 37,
-    "published": 56,
+    "published": 57,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -204,7 +203,7 @@
         "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
-          "http-403"
+          "http-429"
         ]
       },
       {
@@ -218,7 +217,14 @@
         "name": "Cinemaraton",
         "country": "RO",
         "reasons": [
-          "http-403"
+          "http-429"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -352,8 +358,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -474,6 +479,10 @@
       {
         "country": "RO",
         "name": "DigiSport 2"
+      },
+      {
+        "country": "RO",
+        "name": "Film Mania"
       },
       {
         "country": "RO",
