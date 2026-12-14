@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-13",
-  "romania": 34,
+  "date": "2026-12-14",
+  "romania": 35,
   "spain": 23,
   "sources": [
     {
@@ -41,17 +41,17 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 240
+      "count": 246
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 295
+      "count": 319
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 209
+      "count": 210
     },
     {
       "id": "extra-duck-es",
@@ -76,7 +76,7 @@
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 40
+      "count": 42
     },
     {
       "id": "atresplayer",
@@ -86,13 +86,12 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 65,
+    "available": 66,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 37,
+        "available": 38,
         "missing": [
-          "DigiSport 1",
           "AMC",
           "Cartoon Network"
         ]
@@ -114,10 +113,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-13T13:33:58.980Z",
-    "sampled": 42,
-    "browserSampled": 37,
-    "published": 57,
+    "checkedAt": "2026-12-14T05:07:32.279Z",
+    "sampled": 46,
+    "browserSampled": 41,
+    "published": 58,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -200,31 +199,10 @@
     ],
     "unverified": [
       {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -411,6 +389,10 @@
       {
         "country": "RO",
         "name": "Kanal D"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 1"
       },
       {
         "country": "RO",
