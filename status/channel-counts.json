@@ -76,7 +76,7 @@
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 42
+      "count": 43
     },
     {
       "id": "atresplayer",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-14T05:07:32.279Z",
-    "sampled": 46,
-    "browserSampled": 41,
+    "checkedAt": "2026-12-14T22:45:01.416Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 58,
     "unavailable": [
       {
@@ -199,10 +199,31 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
+        ]
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -336,7 +357,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
