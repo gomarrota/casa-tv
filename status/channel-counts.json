@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "romania": 35,
   "spain": 23,
   "sources": [
@@ -21,7 +21,7 @@
     {
       "id": "spain",
       "state": "fresh",
-      "count": 314
+      "count": 321
     },
     {
       "id": "extra-romania",
@@ -56,7 +56,7 @@
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 252
+      "count": 255
     },
     {
       "id": "extra-hmlendea",
@@ -113,7 +113,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-14T22:45:01.416Z",
+    "checkedAt": "2026-12-15T16:51:16.491Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 58,
@@ -336,11 +336,6 @@
         "verification": "unverified"
       },
       {
-        "country": "RO",
-        "name": "DigiSport 3",
-        "verification": "unverified"
-      },
-      {
         "country": "ES",
         "name": "Antena 3",
         "verification": "unverified"
@@ -515,6 +510,10 @@
       {
         "country": "RO",
         "name": "TVR Info"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3"
       },
       {
         "country": "ES",
