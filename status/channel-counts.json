@@ -46,7 +46,7 @@
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 319
+      "count": 338
     },
     {
       "id": "extra-duck-ro",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-16T08:05:04.494Z",
-    "sampled": 46,
-    "browserSampled": 41,
+    "checkedAt": "2026-12-16T18:58:13.552Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 58,
     "unavailable": [
       {
@@ -199,10 +199,31 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
+        ]
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -374,6 +395,11 @@
         "country": "ES",
         "name": "Clan",
         "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
+        "verification": "unverified"
       }
     ],
     "withoutBackup": [
@@ -528,10 +554,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
