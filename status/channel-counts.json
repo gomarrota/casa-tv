@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "romania": 35,
   "spain": 23,
   "sources": [
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 252
+      "count": 251
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 321
+      "count": 322
     },
     {
       "id": "extra-romania",
@@ -51,12 +51,12 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 210
+      "count": 209
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 255
+      "count": 256
     },
     {
       "id": "extra-hmlendea",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-16T18:58:13.552Z",
-    "sampled": 43,
-    "browserSampled": 38,
+    "checkedAt": "2026-12-17T00:57:56.543Z",
+    "sampled": 46,
+    "browserSampled": 41,
     "published": 58,
     "unavailable": [
       {
@@ -199,31 +199,10 @@
     ],
     "unverified": [
       {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -352,7 +331,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -394,11 +374,6 @@
       {
         "country": "ES",
         "name": "Clan",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -554,6 +529,10 @@
       {
         "country": "ES",
         "name": "ETB2"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid"
       }
     ]
   }
