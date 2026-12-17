@@ -6,7 +6,7 @@
     {
       "id": "tdtchannels",
       "state": "fresh",
-      "count": 545
+      "count": 547
     },
     {
       "id": "zilla",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-17T19:46:26.607Z",
-    "sampled": 39,
-    "browserSampled": 34,
+    "checkedAt": "2026-12-17T23:39:40.440Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 58,
     "unavailable": [
       {
@@ -199,13 +199,6 @@
     ],
     "unverified": [
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
@@ -227,21 +220,6 @@
         ]
       },
       {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Film Mania",
         "country": "RO",
         "reasons": [
@@ -253,13 +231,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
