@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-17T00:57:56.543Z",
-    "sampled": 46,
-    "browserSampled": 41,
+    "checkedAt": "2026-12-17T07:20:35.753Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 58,
     "unavailable": [
       {
@@ -199,10 +199,31 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
+        ]
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
@@ -331,8 +352,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
