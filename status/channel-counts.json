@@ -41,12 +41,12 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 246
+      "count": 245
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 338
+      "count": 340
     },
     {
       "id": "extra-duck-ro",
@@ -76,7 +76,7 @@
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 43
+      "count": 42
     },
     {
       "id": "atresplayer",
@@ -113,7 +113,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-17T07:20:35.753Z",
+    "checkedAt": "2026-12-17T15:07:58.359Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 58,
