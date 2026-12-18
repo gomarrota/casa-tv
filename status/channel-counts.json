@@ -113,7 +113,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-18T05:28:59.111Z",
+    "checkedAt": "2026-12-18T12:51:37.647Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 58,
@@ -199,6 +199,13 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
@@ -206,18 +213,17 @@
         ]
       },
       {
-        "name": "Disney Junior",
+        "name": "Cinemaraton",
         "country": "RO",
         "reasons": [
-          "timeout",
-          "network-error"
+          "http-429"
         ]
       },
       {
-        "name": "Minimax",
+        "name": "Film Mania",
         "country": "RO",
         "reasons": [
-          "timeout"
+          "http-429"
         ]
       },
       {
@@ -225,13 +231,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -353,7 +352,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
