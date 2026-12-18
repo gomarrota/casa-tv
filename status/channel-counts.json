@@ -46,7 +46,7 @@
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 340
+      "count": 346
     },
     {
       "id": "extra-duck-ro",
@@ -113,7 +113,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-18T12:51:37.647Z",
+    "checkedAt": "2026-12-18T18:09:16.098Z",
     "sampled": 43,
     "browserSampled": 38,
     "published": 58,
@@ -352,8 +352,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
