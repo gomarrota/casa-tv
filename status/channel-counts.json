@@ -113,7 +113,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-19T01:21:24.424Z",
+    "checkedAt": "2026-12-19T07:57:44.558Z",
     "sampled": 46,
     "browserSampled": 41,
     "published": 58,
@@ -331,8 +331,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
