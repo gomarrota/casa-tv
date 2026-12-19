@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "romania": 35,
   "spain": 23,
   "sources": [
@@ -21,7 +21,7 @@
     {
       "id": "spain",
       "state": "fresh",
-      "count": 325
+      "count": 328
     },
     {
       "id": "extra-romania",
@@ -56,7 +56,7 @@
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 259
+      "count": 263
     },
     {
       "id": "extra-hmlendea",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-18T22:02:22.591Z",
-    "sampled": 41,
-    "browserSampled": 36,
+    "checkedAt": "2026-12-19T01:21:24.424Z",
+    "sampled": 46,
+    "browserSampled": 41,
     "published": 58,
     "unavailable": [
       {
@@ -199,46 +199,10 @@
     ],
     "unverified": [
       {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -367,7 +331,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
