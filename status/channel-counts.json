@@ -31,7 +31,7 @@
     {
       "id": "extra-spain",
       "state": "fresh",
-      "count": 48
+      "count": 49
     },
     {
       "id": "extra-ro-audio",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-19T18:32:45.954Z",
-    "sampled": 39,
-    "browserSampled": 34,
+    "checkedAt": "2026-12-19T22:13:15.182Z",
+    "sampled": 42,
+    "browserSampled": 37,
     "published": 58,
     "unavailable": [
       {
@@ -199,13 +199,6 @@
     ],
     "unverified": [
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
@@ -227,14 +220,6 @@
         ]
       },
       {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
         "name": "Minimax",
         "country": "RO",
         "reasons": [
@@ -253,13 +238,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
