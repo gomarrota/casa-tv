@@ -46,7 +46,7 @@
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 346
+      "count": 350
     },
     {
       "id": "extra-duck-ro",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-19T07:57:44.558Z",
-    "sampled": 46,
-    "browserSampled": 41,
+    "checkedAt": "2026-12-19T14:15:01.509Z",
+    "sampled": 43,
+    "browserSampled": 38,
     "published": 58,
     "unavailable": [
       {
@@ -199,10 +199,31 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
+        ]
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
