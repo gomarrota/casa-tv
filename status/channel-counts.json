@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-20T18:27:03.064Z",
-    "sampled": 44,
-    "browserSampled": 39,
+    "checkedAt": "2026-12-20T22:27:30.992Z",
+    "sampled": 39,
+    "browserSampled": 34,
     "published": 58,
     "unavailable": [
       {
@@ -199,9 +199,32 @@
     ],
     "unverified": [
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-403",
+          "http-429"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
+          "network-error"
+        ]
+      },
+      {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
           "network-error"
         ]
       },
@@ -213,10 +236,24 @@
         ]
       },
       {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "Discovery",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -393,6 +430,11 @@
         "country": "ES",
         "name": "Clan",
         "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
+        "verification": "unverified"
       }
     ],
     "withoutBackup": [
@@ -543,10 +585,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
