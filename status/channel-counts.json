@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "romania": 33,
+  "romania": 35,
   "spain": 23,
   "sources": [
     {
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 209
+      "count": 206
     },
     {
       "id": "extra-duck-es",
@@ -113,10 +113,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-20T13:23:47.502Z",
-    "sampled": 41,
-    "browserSampled": 36,
-    "published": 56,
+    "checkedAt": "2026-12-20T18:27:03.064Z",
+    "sampled": 44,
+    "browserSampled": 39,
+    "published": 58,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -134,20 +134,6 @@
       },
       {
         "name": "Happy Channel",
-        "country": "RO",
-        "reasons": [
-          "http-404"
-        ]
-      },
-      {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-404"
-        ]
-      },
-      {
-        "name": "Film Mania",
         "country": "RO",
         "reasons": [
           "http-404"
@@ -231,13 +217,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -329,6 +308,11 @@
       {
         "country": "RO",
         "name": "Realitatea Plus",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Pro Cinema",
         "verification": "unverified"
       },
       {
@@ -434,10 +418,6 @@
       },
       {
         "country": "RO",
-        "name": "Pro Cinema"
-      },
-      {
-        "country": "RO",
         "name": "Digi 24"
       },
       {
@@ -459,6 +439,10 @@
       {
         "country": "RO",
         "name": "B1TV"
+      },
+      {
+        "country": "RO",
+        "name": "Cinemaraton"
       },
       {
         "country": "RO",
@@ -487,6 +471,10 @@
       {
         "country": "RO",
         "name": "DigiSport 2"
+      },
+      {
+        "country": "RO",
+        "name": "Film Mania"
       },
       {
         "country": "RO",
