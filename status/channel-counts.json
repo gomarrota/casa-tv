@@ -76,7 +76,7 @@
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 42
+      "count": 41
     },
     {
       "id": "atresplayer",
@@ -112,7 +112,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-21T02:11:19.240Z",
+    "checkedAt": "2026-12-21T08:59:12.406Z",
     "sampled": 48,
     "browserSampled": 44,
     "published": 61,
@@ -184,7 +184,7 @@
         "country": "RO",
         "reasons": [
           "http-403",
-          "http-523"
+          "timeout"
         ]
       },
       {
@@ -325,7 +325,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
