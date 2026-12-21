@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "romania": 35,
-  "spain": 23,
+  "spain": 26,
   "sources": [
     {
       "id": "tdtchannels",
@@ -21,7 +21,7 @@
     {
       "id": "spain",
       "state": "fresh",
-      "count": 327
+      "count": 340
     },
     {
       "id": "extra-romania",
@@ -56,7 +56,7 @@
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 263
+      "count": 273
     },
     {
       "id": "extra-hmlendea",
@@ -86,7 +86,7 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 66,
+    "available": 67,
     "byCountry": {
       "RO": {
         "requested": 40,
@@ -98,10 +98,9 @@
       },
       "ES": {
         "requested": 36,
-        "available": 28,
+        "available": 29,
         "missing": [
           "Veo 7",
-          "DKISS",
           "TEN",
           "Canal Sur",
           "TPA",
@@ -113,10 +112,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-20T22:27:30.992Z",
-    "sampled": 39,
-    "browserSampled": 34,
-    "published": 58,
+    "checkedAt": "2026-12-21T02:11:19.240Z",
+    "sampled": 48,
+    "browserSampled": 44,
+    "published": 61,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -137,20 +136,6 @@
         "country": "RO",
         "reasons": [
           "http-404"
-        ]
-      },
-      {
-        "name": "Telecinco",
-        "country": "ES",
-        "reasons": [
-          "http-400"
-        ]
-      },
-      {
-        "name": "Cuatro",
-        "country": "ES",
-        "reasons": [
-          "http-400"
         ]
       },
       {
@@ -191,10 +176,6 @@
       {
         "name": "Kanal D2",
         "country": "RO"
-      },
-      {
-        "name": "Boing",
-        "country": "ES"
       }
     ],
     "unverified": [
@@ -203,7 +184,7 @@
         "country": "RO",
         "reasons": [
           "http-403",
-          "http-429"
+          "http-523"
         ]
       },
       {
@@ -217,29 +198,14 @@
         "name": "Cinemaraton",
         "country": "RO",
         "reasons": [
-          "http-429"
-        ]
-      },
-      {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
-        "country": "RO",
-        "reasons": [
-          "timeout"
+          "http-523"
         ]
       },
       {
         "name": "Film Mania",
         "country": "RO",
         "reasons": [
-          "http-429"
+          "http-523"
         ]
       },
       {
@@ -250,32 +216,11 @@
         ]
       },
       {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Antena 3",
         "country": "ES",
         "reasons": [
           "http-403",
           "network-error"
-        ]
-      },
-      {
-        "name": "laSexta",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Neox",
-        "country": "ES",
-        "reasons": [
-          "http-403"
         ]
       },
       {
@@ -315,13 +260,6 @@
       },
       {
         "name": "Mega",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Divinity",
         "country": "ES",
         "reasons": [
           "http-403"
@@ -414,8 +352,18 @@
       },
       {
         "country": "ES",
+        "name": "Divinity",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
         "name": "Squirrel",
         "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Boing",
+        "verification": "native player required"
       },
       {
         "country": "ES",
@@ -429,11 +377,6 @@
       {
         "country": "ES",
         "name": "Clan",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -552,6 +495,14 @@
       },
       {
         "country": "ES",
+        "name": "Telecinco"
+      },
+      {
+        "country": "ES",
+        "name": "Cuatro"
+      },
+      {
+        "country": "ES",
         "name": "Energy"
       },
       {
@@ -568,15 +519,11 @@
       },
       {
         "country": "ES",
-        "name": "Divinity"
+        "name": "DKISS"
       },
       {
         "country": "ES",
         "name": "Squirrel Dos"
-      },
-      {
-        "country": "ES",
-        "name": "Boing"
       },
       {
         "country": "ES",
@@ -585,6 +532,10 @@
       {
         "country": "ES",
         "name": "ETB2"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid"
       }
     ]
   }
