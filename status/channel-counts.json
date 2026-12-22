@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "romania": 35,
   "spain": 25,
   "sources": [
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 248
+      "count": 249
     },
     {
       "id": "spain",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-21T19:01:28.953Z",
-    "sampled": 43,
-    "browserSampled": 38,
+    "checkedAt": "2026-12-22T01:29:07.641Z",
+    "sampled": 45,
+    "browserSampled": 40,
     "published": 60,
     "unavailable": [
       {
@@ -219,13 +219,6 @@
         ]
       },
       {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -237,13 +230,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -358,7 +344,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
