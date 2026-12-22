@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-22T16:50:22.442Z",
-    "sampled": 40,
-    "browserSampled": 35,
+    "checkedAt": "2026-12-22T22:00:48.209Z",
+    "sampled": 44,
+    "browserSampled": 39,
     "published": 61,
     "unavailable": [
       {
@@ -191,13 +191,6 @@
         ]
       },
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
@@ -226,21 +219,6 @@
         ]
       },
       {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -266,13 +244,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
