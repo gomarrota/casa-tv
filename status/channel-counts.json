@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-23T17:22:23.449Z",
-    "sampled": 47,
-    "browserSampled": 42,
+    "checkedAt": "2026-12-23T23:00:25.024Z",
+    "sampled": 46,
+    "browserSampled": 41,
     "published": 61,
     "unavailable": [
       {
@@ -240,6 +240,13 @@
         ]
       },
       {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "DigiSport 3",
         "country": "RO",
         "reasons": [
@@ -330,7 +337,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
