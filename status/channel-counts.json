@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "romania": 35,
   "spain": 26,
   "sources": [
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-22T22:00:48.209Z",
-    "sampled": 44,
-    "browserSampled": 39,
+    "checkedAt": "2026-12-23T02:25:31.146Z",
+    "sampled": 47,
+    "browserSampled": 42,
     "published": 61,
     "unavailable": [
       {
@@ -191,13 +191,6 @@
         ]
       },
       {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
@@ -212,13 +205,6 @@
         ]
       },
       {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -230,13 +216,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -314,6 +293,11 @@
       {
         "country": "RO",
         "name": "Realitatea Plus",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Pro Cinema",
         "verification": "unverified"
       },
       {
@@ -422,10 +406,6 @@
       {
         "country": "RO",
         "name": "Film Cafe"
-      },
-      {
-        "country": "RO",
-        "name": "Pro Cinema"
       },
       {
         "country": "RO",
