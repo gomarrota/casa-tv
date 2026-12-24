@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-24T03:19:22.833Z",
-    "sampled": 49,
-    "browserSampled": 44,
+    "checkedAt": "2026-12-24T11:31:44.169Z",
+    "sampled": 47,
+    "browserSampled": 42,
     "published": 61,
     "unavailable": [
       {
@@ -205,6 +205,13 @@
         ]
       },
       {
+        "name": "Cinemaraton",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -216,6 +223,13 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
         ]
       },
       {
