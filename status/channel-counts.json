@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "romania": 35,
+  "romania": 36,
   "spain": 26,
   "sources": [
     {
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 248
+      "count": 243
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 340
+      "count": 348
     },
     {
       "id": "extra-romania",
@@ -41,7 +41,7 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 244
+      "count": 243
     },
     {
       "id": "extra-nexus-es",
@@ -51,12 +51,12 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 206
+      "count": 204
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 269
+      "count": 276
     },
     {
       "id": "extra-hmlendea",
@@ -112,20 +112,13 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-24T11:31:44.169Z",
-    "sampled": 47,
-    "browserSampled": 42,
-    "published": 61,
+    "checkedAt": "2026-12-24T18:47:38.368Z",
+    "sampled": 54,
+    "browserSampled": 49,
+    "published": 62,
     "unavailable": [
       {
         "name": "Antena 1",
-        "country": "RO",
-        "reasons": [
-          "http-404"
-        ]
-      },
-      {
-        "name": "Antena Stars",
         "country": "RO",
         "reasons": [
           "http-404"
@@ -184,20 +177,6 @@
     ],
     "unverified": [
       {
-        "name": "DigiSport 1",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Prima TV",
-        "country": "RO",
-        "reasons": [
-          "network-error"
-        ]
-      },
-      {
         "name": "Diva",
         "country": "RO",
         "reasons": [
@@ -219,13 +198,6 @@
         ]
       },
       {
-        "name": "DigiSport 2",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
         "name": "Film Mania",
         "country": "RO",
         "reasons": [
@@ -240,13 +212,6 @@
         ]
       },
       {
-        "name": "DigiSport 3",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
         "name": "Antena 3",
         "country": "ES",
         "reasons": [
@@ -255,24 +220,10 @@
         ]
       },
       {
-        "name": "Energy",
-        "country": "ES",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
         "name": "Atreseries",
         "country": "ES",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Be Mad",
-        "country": "ES",
-        "reasons": [
-          "http-403"
         ]
       },
       {
@@ -292,7 +243,17 @@
       },
       {
         "country": "RO",
+        "name": "DigiSport 1",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
         "name": "Realitatea Plus",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "Prima TV",
         "verification": "unverified"
       },
       {
@@ -311,6 +272,16 @@
       {
         "country": "RO",
         "name": "Disney Junior",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 2",
+        "verification": "unverified"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3",
         "verification": "unverified"
       },
       {
@@ -345,11 +316,21 @@
       },
       {
         "country": "ES",
+        "name": "Energy",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
         "name": "TRECE"
       },
       {
         "country": "ES",
         "name": "Canal 24 Horas"
+      },
+      {
+        "country": "ES",
+        "name": "Be Mad",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -392,11 +373,11 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 1"
+        "name": "Antena 3 CNN"
       },
       {
         "country": "RO",
-        "name": "Antena 3 CNN"
+        "name": "Antena Stars"
       },
       {
         "country": "RO",
@@ -409,10 +390,6 @@
       {
         "country": "RO",
         "name": "Digi 24"
-      },
-      {
-        "country": "RO",
-        "name": "Prima TV"
       },
       {
         "country": "RO",
@@ -460,10 +437,6 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 2"
-      },
-      {
-        "country": "RO",
         "name": "Film Mania"
       },
       {
@@ -495,10 +468,6 @@
         "name": "TVR Info"
       },
       {
-        "country": "RO",
-        "name": "DigiSport 3"
-      },
-      {
         "country": "ES",
         "name": "Telecinco"
       },
@@ -508,19 +477,11 @@
       },
       {
         "country": "ES",
-        "name": "Energy"
-      },
-      {
-        "country": "ES",
         "name": "DMAX"
       },
       {
         "country": "ES",
         "name": "Atreseries"
-      },
-      {
-        "country": "ES",
-        "name": "Be Mad"
       },
       {
         "country": "ES",
