@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-24T18:47:38.368Z",
-    "sampled": 54,
-    "browserSampled": 49,
+    "checkedAt": "2026-12-24T23:29:25.116Z",
+    "sampled": 50,
+    "browserSampled": 45,
     "published": 62,
     "unavailable": [
       {
@@ -177,6 +177,13 @@
     ],
     "unverified": [
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Diva",
         "country": "RO",
         "reasons": [
@@ -188,6 +195,21 @@
         "country": "RO",
         "reasons": [
           "http-429"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -209,6 +231,13 @@
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -301,8 +330,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
