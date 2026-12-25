@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "romania": 36,
   "spain": 26,
   "sources": [
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-24T23:29:25.116Z",
-    "sampled": 50,
-    "browserSampled": 45,
+    "checkedAt": "2026-12-25T06:07:19.389Z",
+    "sampled": 52,
+    "browserSampled": 47,
     "published": 62,
     "unavailable": [
       {
@@ -191,13 +191,6 @@
         ]
       },
       {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
         "name": "Disney Junior",
         "country": "RO",
         "reasons": [
@@ -217,13 +210,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -330,7 +316,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
