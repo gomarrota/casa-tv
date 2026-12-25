@@ -1,16 +1,16 @@
 {
   "date": "2026-12-25",
-  "romania": 36,
+  "romania": 33,
   "spain": 26,
   "sources": [
     {
       "id": "tdtchannels",
-      "state": "cached",
+      "state": "fresh",
       "count": 547
     },
     {
       "id": "zilla",
-      "state": "cached",
+      "state": "fresh",
       "count": 131
     },
     {
@@ -30,28 +30,28 @@
     },
     {
       "id": "extra-spain",
-      "state": "cached",
+      "state": "fresh",
       "count": 49
     },
     {
       "id": "extra-ro-audio",
-      "state": "cached",
+      "state": "fresh",
       "count": 14
     },
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 243
+      "count": 241
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 353
+      "count": 360
     },
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 204
+      "count": 203
     },
     {
       "id": "extra-duck-es",
@@ -60,17 +60,17 @@
     },
     {
       "id": "extra-hmlendea",
-      "state": "cached",
+      "state": "fresh",
       "count": 152
     },
     {
       "id": "extra-toporan",
-      "state": "cached",
+      "state": "fresh",
       "count": 2
     },
     {
       "id": "extra-teleonline",
-      "state": "cached",
+      "state": "fresh",
       "count": 580
     },
     {
@@ -86,13 +86,16 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 67,
+    "available": 64,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 38,
+        "available": 35,
         "missing": [
           "AMC",
+          "Diva",
+          "Cinemaraton",
+          "Discovery",
           "Cartoon Network"
         ]
       },
@@ -112,10 +115,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-25T13:53:17.107Z",
-    "sampled": 53,
-    "browserSampled": 48,
-    "published": 62,
+    "checkedAt": "2026-12-25T19:52:29.126Z",
+    "sampled": 54,
+    "browserSampled": 49,
+    "published": 59,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -177,28 +180,6 @@
     ],
     "unverified": [
       {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "Cinemaraton",
-        "country": "RO",
-        "reasons": [
-          "http-429"
-        ]
-      },
-      {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -210,13 +191,6 @@
         "country": "RO",
         "reasons": [
           "http-429"
-        ]
-      },
-      {
-        "name": "Discovery",
-        "country": "RO",
-        "reasons": [
-          "http-403"
         ]
       },
       {
@@ -251,8 +225,7 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 1",
-        "verification": "unverified"
+        "name": "Antena 3 CNN"
       },
       {
         "country": "RO",
@@ -283,16 +256,6 @@
         "verification": "unverified"
       },
       {
-        "country": "RO",
-        "name": "DigiSport 2",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
-        "name": "DigiSport 3",
-        "verification": "unverified"
-      },
-      {
         "country": "ES",
         "name": "Antena 3",
         "verification": "unverified"
@@ -309,8 +272,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -381,7 +343,7 @@
       },
       {
         "country": "RO",
-        "name": "Antena 3 CNN"
+        "name": "DigiSport 1"
       },
       {
         "country": "RO",
@@ -409,15 +371,7 @@
       },
       {
         "country": "RO",
-        "name": "Diva"
-      },
-      {
-        "country": "RO",
         "name": "B1TV"
-      },
-      {
-        "country": "RO",
-        "name": "Cinemaraton"
       },
       {
         "country": "RO",
@@ -445,15 +399,15 @@
       },
       {
         "country": "RO",
+        "name": "DigiSport 2"
+      },
+      {
+        "country": "RO",
         "name": "Film Mania"
       },
       {
         "country": "RO",
         "name": "TraLaLa TV"
-      },
-      {
-        "country": "RO",
-        "name": "Discovery"
       },
       {
         "country": "RO",
@@ -474,6 +428,10 @@
       {
         "country": "RO",
         "name": "TVR Info"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3"
       },
       {
         "country": "ES",
