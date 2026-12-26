@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-26T13:11:32.692Z",
-    "sampled": 56,
-    "browserSampled": 51,
+    "checkedAt": "2026-12-26T18:08:35.538Z",
+    "sampled": 51,
+    "browserSampled": 46,
     "published": 62,
     "unavailable": [
       {
@@ -177,7 +177,29 @@
     ],
     "unverified": [
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AMC",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Prima TV",
+        "country": "RO",
+        "reasons": [
+          "network-error",
+          "http-504"
+        ]
+      },
+      {
+        "name": "Diva",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -195,6 +217,20 @@
         "country": "RO",
         "reasons": [
           "http-429"
+        ]
+      },
+      {
+        "name": "Discovery",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
