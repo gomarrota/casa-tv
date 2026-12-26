@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "romania": 33,
   "spain": 26,
   "sources": [
@@ -115,9 +115,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-25T19:52:29.126Z",
-    "sampled": 54,
-    "browserSampled": 49,
+    "checkedAt": "2026-12-26T00:03:47.545Z",
+    "sampled": 55,
+    "browserSampled": 50,
     "published": 59,
     "unavailable": [
       {
@@ -184,13 +184,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -272,7 +265,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
