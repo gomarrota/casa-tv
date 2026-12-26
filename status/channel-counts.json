@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "romania": 34,
+  "romania": 36,
   "spain": 26,
   "sources": [
     {
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 243
+      "count": 251
     },
     {
       "id": "spain",
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 204
+      "count": 209
     },
     {
       "id": "extra-duck-es",
@@ -76,7 +76,7 @@
     {
       "id": "extra-dmandache",
       "state": "fresh",
-      "count": 39
+      "count": 40
     },
     {
       "id": "atresplayer",
@@ -86,14 +86,12 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 65,
+    "available": 67,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 36,
+        "available": 38,
         "missing": [
-          "AMC",
-          "Diva",
           "Cinemaraton",
           "Cartoon Network"
         ]
@@ -114,10 +112,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-26T05:57:49.381Z",
-    "sampled": 51,
-    "browserSampled": 46,
-    "published": 60,
+    "checkedAt": "2026-12-26T13:11:32.692Z",
+    "sampled": 56,
+    "browserSampled": 51,
+    "published": 62,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -179,22 +177,7 @@
     ],
     "unverified": [
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
+        "name": "AMC",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -208,17 +191,10 @@
         ]
       },
       {
-        "name": "Discovery",
+        "name": "Film Mania",
         "country": "RO",
         "reasons": [
-          "http-403"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
+          "http-429"
         ]
       },
       {
@@ -392,11 +368,19 @@
       },
       {
         "country": "RO",
+        "name": "AMC"
+      },
+      {
+        "country": "RO",
         "name": "National TV"
       },
       {
         "country": "RO",
         "name": "Prima Sport 1"
+      },
+      {
+        "country": "RO",
+        "name": "Diva"
       },
       {
         "country": "RO",
