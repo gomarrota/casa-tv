@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "romania": 36,
-  "spain": 26,
+  "romania": 31,
+  "spain": 22,
   "sources": [
     {
       "id": "tdtchannels",
@@ -112,10 +112,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-27T16:15:12.961Z",
-    "sampled": 49,
-    "browserSampled": 44,
-    "published": 62,
+    "checkedAt": "2026-12-27T20:44:42.401Z",
+    "sampled": 33,
+    "browserSampled": 28,
+    "published": 53,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -125,10 +125,62 @@
         ]
       },
       {
+        "name": "DigiSport 1",
+        "country": "RO",
+        "reasons": [
+          "http-401"
+        ]
+      },
+      {
+        "name": "Antena Stars",
+        "country": "RO",
+        "reasons": [
+          "http-401",
+          "http-404"
+        ]
+      },
+      {
         "name": "Happy Channel",
         "country": "RO",
         "reasons": [
           "http-404"
+        ]
+      },
+      {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "http-401"
+        ]
+      },
+      {
+        "name": "DigiSport 2",
+        "country": "RO",
+        "reasons": [
+          "http-401"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "http-401"
+        ]
+      },
+      {
+        "name": "Telecinco",
+        "country": "ES",
+        "reasons": [
+          "http-401",
+          "http-400"
+        ]
+      },
+      {
+        "name": "Cuatro",
+        "country": "ES",
+        "reasons": [
+          "http-401",
+          "http-400"
         ]
       },
       {
@@ -142,6 +194,21 @@
         "name": "FDF",
         "country": "ES",
         "reasons": [
+          "http-400"
+        ]
+      },
+      {
+        "name": "DKISS",
+        "country": "ES",
+        "reasons": [
+          "http-401"
+        ]
+      },
+      {
+        "name": "Boing",
+        "country": "ES",
+        "reasons": [
+          "http-401",
           "http-400"
         ]
       },
@@ -188,6 +255,13 @@
         "country": "RO",
         "reasons": [
           "timeout"
+        ]
+      },
+      {
+        "name": "Prima TV",
+        "country": "RO",
+        "reasons": [
+          "network-error"
         ]
       },
       {
@@ -249,6 +323,34 @@
         ]
       },
       {
+        "name": "laSexta",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Neox",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Nova",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Energy",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
         "name": "Atreseries",
         "country": "ES",
         "reasons": [
@@ -259,7 +361,20 @@
         "name": "Be Mad",
         "country": "ES",
         "reasons": [
-          "timeout",
+          "http-403"
+        ]
+      },
+      {
+        "name": "Mega",
+        "country": "ES",
+        "reasons": [
+          "http-403"
+        ]
+      },
+      {
+        "name": "Divinity",
+        "country": "ES",
+        "reasons": [
           "http-403"
         ]
       },
@@ -280,16 +395,7 @@
       },
       {
         "country": "RO",
-        "name": "Antena 3 CNN"
-      },
-      {
-        "country": "RO",
         "name": "Realitatea Plus",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
-        "name": "Prima TV",
         "verification": "unverified"
       },
       {
@@ -342,11 +448,6 @@
       },
       {
         "country": "ES",
-        "name": "Energy",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
         "name": "TRECE"
       },
       {
@@ -355,17 +456,7 @@
       },
       {
         "country": "ES",
-        "name": "Be Mad",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
         "name": "Mega",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
-        "name": "Divinity",
         "verification": "unverified"
       },
       {
@@ -399,19 +490,11 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 1"
-      },
-      {
-        "country": "RO",
-        "name": "Antena Stars"
+        "name": "Antena 3 CNN"
       },
       {
         "country": "RO",
         "name": "Film Cafe"
-      },
-      {
-        "country": "RO",
-        "name": "Pro Cinema"
       },
       {
         "country": "RO",
@@ -420,6 +503,10 @@
       {
         "country": "RO",
         "name": "AMC"
+      },
+      {
+        "country": "RO",
+        "name": "Prima TV"
       },
       {
         "country": "RO",
@@ -463,10 +550,6 @@
       },
       {
         "country": "RO",
-        "name": "DigiSport 2"
-      },
-      {
-        "country": "RO",
         "name": "Film Mania"
       },
       {
@@ -498,16 +581,8 @@
         "name": "TVR Info"
       },
       {
-        "country": "RO",
-        "name": "DigiSport 3"
-      },
-      {
         "country": "ES",
-        "name": "Telecinco"
-      },
-      {
-        "country": "ES",
-        "name": "Cuatro"
+        "name": "Energy"
       },
       {
         "country": "ES",
@@ -519,15 +594,15 @@
       },
       {
         "country": "ES",
-        "name": "DKISS"
+        "name": "Be Mad"
+      },
+      {
+        "country": "ES",
+        "name": "Divinity"
       },
       {
         "country": "ES",
         "name": "Squirrel Dos"
-      },
-      {
-        "country": "ES",
-        "name": "Boing"
       },
       {
         "country": "ES",
