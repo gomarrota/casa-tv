@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 252
+      "count": 253
     },
     {
       "id": "spain",
@@ -41,7 +41,7 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 241
+      "count": 247
     },
     {
       "id": "extra-nexus-es",
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 210
+      "count": 211
     },
     {
       "id": "extra-duck-es",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-27T08:53:00.853Z",
-    "sampled": 58,
-    "browserSampled": 53,
+    "checkedAt": "2026-12-27T16:15:12.961Z",
+    "sampled": 49,
+    "browserSampled": 44,
     "published": 62,
     "unavailable": [
       {
@@ -177,10 +177,67 @@
     ],
     "unverified": [
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "AMC",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Diva",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Film Mania",
+        "country": "RO",
+        "reasons": [
+          "http-429"
+        ]
+      },
+      {
+        "name": "Discovery",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -196,6 +253,14 @@
         "country": "ES",
         "reasons": [
           "network-error"
+        ]
+      },
+      {
+        "name": "Be Mad",
+        "country": "ES",
+        "reasons": [
+          "timeout",
+          "http-403"
         ]
       },
       {
@@ -262,7 +327,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
