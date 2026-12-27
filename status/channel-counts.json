@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "romania": 36,
   "spain": 26,
   "sources": [
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 251
+      "count": 252
     },
     {
       "id": "spain",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-26T21:54:23.406Z",
-    "sampled": 56,
-    "browserSampled": 51,
+    "checkedAt": "2026-12-27T01:32:50.803Z",
+    "sampled": 54,
+    "browserSampled": 49,
     "published": 62,
     "unavailable": [
       {
@@ -177,6 +177,21 @@
     ],
     "unverified": [
       {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AXN Black",
         "country": "RO",
         "reasons": [
@@ -184,10 +199,17 @@
         ]
       },
       {
-        "name": "Film Mania",
+        "name": "Discovery",
         "country": "RO",
         "reasons": [
-          "http-429"
+          "timeout"
+        ]
+      },
+      {
+        "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
         ]
       },
       {
@@ -196,14 +218,6 @@
         "reasons": [
           "http-403",
           "network-error"
-        ]
-      },
-      {
-        "name": "Energy",
-        "country": "ES",
-        "reasons": [
-          "timeout",
-          "http-403"
         ]
       },
       {
@@ -335,6 +349,11 @@
       {
         "country": "ES",
         "name": "Clan",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -486,10 +505,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
