@@ -10,7 +10,7 @@
     },
     {
       "id": "zilla",
-      "state": "fresh",
+      "state": "cached",
       "count": 131
     },
     {
@@ -51,12 +51,12 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 211
+      "count": 205
     },
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 276
+      "count": 252
     },
     {
       "id": "extra-hmlendea",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-28T01:11:29.653Z",
-    "sampled": 36,
-    "browserSampled": 31,
+    "checkedAt": "2026-12-28T08:12:44.721Z",
+    "sampled": 39,
+    "browserSampled": 34,
     "published": 53,
     "unavailable": [
       {
@@ -258,15 +258,7 @@
         ]
       },
       {
-        "name": "Disney Junior",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "network-error"
-        ]
-      },
-      {
-        "name": "Minimax",
+        "name": "Diva",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -277,20 +269,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Discovery",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -412,8 +390,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -455,11 +432,6 @@
       {
         "country": "ES",
         "name": "Clan",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -595,6 +567,10 @@
       {
         "country": "ES",
         "name": "ETB2"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid"
       }
     ]
   }
