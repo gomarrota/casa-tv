@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "romania": 31,
   "spain": 22,
   "sources": [
@@ -16,12 +16,12 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 253
+      "count": 244
     },
     {
       "id": "spain",
       "state": "fresh",
-      "count": 348
+      "count": 318
     },
     {
       "id": "extra-romania",
@@ -112,9 +112,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-27T20:44:42.401Z",
-    "sampled": 33,
-    "browserSampled": 28,
+    "checkedAt": "2026-12-28T01:11:29.653Z",
+    "sampled": 36,
+    "browserSampled": 31,
     "published": 53,
     "unavailable": [
       {
@@ -135,8 +135,8 @@
         "name": "Antena Stars",
         "country": "RO",
         "reasons": [
-          "http-401",
-          "http-404"
+          "http-404",
+          "http-401"
         ]
       },
       {
@@ -171,16 +171,16 @@
         "name": "Telecinco",
         "country": "ES",
         "reasons": [
-          "http-401",
-          "http-400"
+          "http-400",
+          "http-401"
         ]
       },
       {
         "name": "Cuatro",
         "country": "ES",
         "reasons": [
-          "http-401",
-          "http-400"
+          "http-400",
+          "http-401"
         ]
       },
       {
@@ -208,8 +208,8 @@
         "name": "Boing",
         "country": "ES",
         "reasons": [
-          "http-401",
-          "http-400"
+          "http-400",
+          "http-401"
         ]
       },
       {
@@ -251,24 +251,10 @@
         ]
       },
       {
-        "name": "AMC",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -291,13 +277,6 @@
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Film Mania",
-        "country": "RO",
-        "reasons": [
-          "http-429"
         ]
       },
       {
@@ -477,6 +456,11 @@
         "country": "ES",
         "name": "Clan",
         "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
+        "verification": "unverified"
       }
     ],
     "withoutBackup": [
@@ -611,10 +595,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
