@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "romania": 35,
+  "romania": 34,
   "spain": 22,
   "sources": [
     {
@@ -11,7 +11,7 @@
     {
       "id": "zilla",
       "state": "fresh",
-      "count": 131
+      "count": 130
     },
     {
       "id": "romania",
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 210
+      "count": 211
     },
     {
       "id": "extra-duck-es",
@@ -86,13 +86,14 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 66,
+    "available": 65,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 38,
+        "available": 37,
         "missing": [
           "Cinemaraton",
+          "AXN Black",
           "Cartoon Network"
         ]
       },
@@ -113,10 +114,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-29T11:05:16.262Z",
-    "sampled": 38,
-    "browserSampled": 33,
-    "published": 57,
+    "checkedAt": "2026-12-29T18:53:17.903Z",
+    "sampled": 34,
+    "browserSampled": 29,
+    "published": 56,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -206,6 +207,13 @@
     ],
     "unverified": [
       {
+        "name": "DigiSport 1",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Film Cafe",
         "country": "RO",
         "reasons": [
@@ -234,6 +242,13 @@
         ]
       },
       {
+        "name": "Diva",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Disney Junior",
         "country": "RO",
         "reasons": [
@@ -249,10 +264,10 @@
         ]
       },
       {
-        "name": "AXN Black",
+        "name": "Film Mania",
         "country": "RO",
         "reasons": [
-          "http-403"
+          "http-429"
         ]
       },
       {
@@ -264,6 +279,13 @@
       },
       {
         "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -388,7 +410,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -430,11 +453,6 @@
       {
         "country": "ES",
         "name": "Clan",
-        "verification": "unverified"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -513,10 +531,6 @@
       },
       {
         "country": "RO",
-        "name": "AXN Black"
-      },
-      {
-        "country": "RO",
         "name": "DigiSport 2"
       },
       {
@@ -586,6 +600,10 @@
       {
         "country": "ES",
         "name": "ETB2"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid"
       }
     ]
   }
