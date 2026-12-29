@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-28",
-  "romania": 31,
+  "date": "2026-12-29",
+  "romania": 35,
   "spain": 22,
   "sources": [
     {
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 244
+      "count": 249
     },
     {
       "id": "spain",
@@ -86,18 +86,14 @@
   ],
   "selection": {
     "requested": 76,
-    "available": 62,
+    "available": 66,
     "byCountry": {
       "RO": {
         "requested": 40,
-        "available": 34,
+        "available": 38,
         "missing": [
-          "DigiSport 1",
-          "Pro Cinema",
           "Cinemaraton",
-          "DigiSport 2",
-          "Cartoon Network",
-          "DigiSport 3"
+          "Cartoon Network"
         ]
       },
       "ES": {
@@ -117,10 +113,10 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-28T19:06:42.642Z",
-    "sampled": 33,
-    "browserSampled": 28,
-    "published": 53,
+    "checkedAt": "2026-12-29T02:27:32.469Z",
+    "sampled": 35,
+    "browserSampled": 30,
+    "published": 57,
     "unavailable": [
       {
         "name": "Antena 1",
@@ -217,6 +213,13 @@
         ]
       },
       {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "AMC",
         "country": "RO",
         "reasons": [
@@ -260,10 +263,10 @@
         ]
       },
       {
-        "name": "Film Mania",
+        "name": "DigiSport 2",
         "country": "RO",
         "reasons": [
-          "http-429"
+          "timeout"
         ]
       },
       {
@@ -275,6 +278,13 @@
       },
       {
         "name": "AXN White",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -456,11 +466,19 @@
       },
       {
         "country": "RO",
+        "name": "DigiSport 1"
+      },
+      {
+        "country": "RO",
         "name": "Antena 3 CNN"
       },
       {
         "country": "RO",
         "name": "Film Cafe"
+      },
+      {
+        "country": "RO",
+        "name": "Pro Cinema"
       },
       {
         "country": "RO",
@@ -516,6 +534,10 @@
       },
       {
         "country": "RO",
+        "name": "DigiSport 2"
+      },
+      {
+        "country": "RO",
         "name": "Film Mania"
       },
       {
@@ -545,6 +567,10 @@
       {
         "country": "RO",
         "name": "TVR Info"
+      },
+      {
+        "country": "RO",
+        "name": "DigiSport 3"
       },
       {
         "country": "ES",
