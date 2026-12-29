@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 205
+      "count": 210
     },
     {
       "id": "extra-duck-es",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-29T02:27:32.469Z",
-    "sampled": 35,
-    "browserSampled": 30,
+    "checkedAt": "2026-12-29T11:05:16.262Z",
+    "sampled": 38,
+    "browserSampled": 33,
     "published": 57,
     "unavailable": [
       {
@@ -234,13 +234,6 @@
         ]
       },
       {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Disney Junior",
         "country": "RO",
         "reasons": [
@@ -263,13 +256,6 @@
         ]
       },
       {
-        "name": "DigiSport 2",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Discovery",
         "country": "RO",
         "reasons": [
@@ -278,13 +264,6 @@
       },
       {
         "name": "AXN White",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "DigiSport 3",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -409,8 +388,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
@@ -452,6 +430,11 @@
       {
         "country": "ES",
         "name": "Clan",
+        "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
         "verification": "unverified"
       }
     ],
@@ -603,10 +586,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
