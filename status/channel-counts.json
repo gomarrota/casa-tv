@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 211
+      "count": 209
     },
     {
       "id": "extra-duck-es",
@@ -114,9 +114,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-30T00:42:58.961Z",
-    "sampled": 37,
-    "browserSampled": 32,
+    "checkedAt": "2026-12-30T07:57:31.397Z",
+    "sampled": 41,
+    "browserSampled": 36,
     "published": 56,
     "unavailable": [
       {
@@ -207,20 +207,6 @@
     ],
     "unverified": [
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "AMC",
         "country": "RO",
         "reasons": [
@@ -232,13 +218,6 @@
         "country": "RO",
         "reasons": [
           "network-error"
-        ]
-      },
-      {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "timeout"
         ]
       },
       {
@@ -258,13 +237,6 @@
       },
       {
         "name": "Discovery",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "AXN White",
         "country": "RO",
         "reasons": [
           "timeout"
@@ -389,8 +361,7 @@
       },
       {
         "country": "ES",
-        "name": "La 2",
-        "verification": "unverified"
+        "name": "La 2"
       },
       {
         "country": "ES",
