@@ -41,7 +41,7 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 243
+      "count": 242
     },
     {
       "id": "extra-nexus-es",
@@ -113,9 +113,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-30T16:10:35.088Z",
-    "sampled": 36,
-    "browserSampled": 31,
+    "checkedAt": "2026-12-30T22:09:22.480Z",
+    "sampled": 37,
+    "browserSampled": 32,
     "published": 57,
     "unavailable": [
       {
@@ -230,8 +230,7 @@
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
-          "http-403",
-          "network-error"
+          "http-403"
         ]
       },
       {
@@ -269,14 +268,6 @@
         "country": "RO",
         "reasons": [
           "http-429"
-        ]
-      },
-      {
-        "name": "Discovery",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "http-403"
         ]
       },
       {
@@ -387,11 +378,6 @@
       },
       {
         "country": "RO",
-        "name": "Prima TV",
-        "verification": "unverified"
-      },
-      {
-        "country": "RO",
         "name": "Diva",
         "verification": "unverified"
       },
@@ -470,10 +456,6 @@
       },
       {
         "country": "ES",
-        "name": "TRECE"
-      },
-      {
-        "country": "ES",
         "name": "Canal 24 Horas"
       },
       {
@@ -499,6 +481,11 @@
         "country": "ES",
         "name": "Clan",
         "verification": "unverified"
+      },
+      {
+        "country": "ES",
+        "name": "Telemadrid",
+        "verification": "unverified"
       }
     ],
     "withoutBackup": [
@@ -521,6 +508,10 @@
       {
         "country": "RO",
         "name": "AMC"
+      },
+      {
+        "country": "RO",
+        "name": "Prima TV"
       },
       {
         "country": "RO",
@@ -584,6 +575,10 @@
       },
       {
         "country": "ES",
+        "name": "TRECE"
+      },
+      {
+        "country": "ES",
         "name": "DMAX"
       },
       {
@@ -609,10 +604,6 @@
       {
         "country": "ES",
         "name": "ETB2"
-      },
-      {
-        "country": "ES",
-        "name": "Telemadrid"
       }
     ]
   }
