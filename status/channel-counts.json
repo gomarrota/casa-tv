@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 279
+      "count": 281
     },
     {
       "id": "spain",
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 220
+      "count": 222
     },
     {
       "id": "extra-duck-es",
@@ -114,9 +114,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2026-12-31T11:02:11.123Z",
-    "sampled": 39,
-    "browserSampled": 34,
+    "checkedAt": "2026-12-31T18:50:01.825Z",
+    "sampled": 33,
+    "browserSampled": 28,
     "published": 56,
     "unavailable": [
       {
@@ -207,6 +207,21 @@
     ],
     "unverified": [
       {
+        "name": "DigiSport 1",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "http-403"
+        ]
+      },
+      {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Pro Cinema",
         "country": "RO",
         "reasons": [
@@ -243,6 +258,29 @@
         ]
       },
       {
+        "name": "Disney Junior",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "network-error"
+        ]
+      },
+      {
+        "name": "Minimax",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "DigiSport 2",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "http-403"
+        ]
+      },
+      {
         "name": "Discovery",
         "country": "RO",
         "reasons": [
@@ -255,6 +293,14 @@
         "country": "RO",
         "reasons": [
           "timeout"
+        ]
+      },
+      {
+        "name": "DigiSport 3",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "http-403"
         ]
       },
       {
