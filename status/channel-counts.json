@@ -21,7 +21,7 @@
     {
       "id": "spain",
       "state": "fresh",
-      "count": 318
+      "count": 323
     },
     {
       "id": "extra-romania",
@@ -56,7 +56,7 @@
     {
       "id": "extra-duck-es",
       "state": "fresh",
-      "count": 252
+      "count": 257
     },
     {
       "id": "extra-hmlendea",
@@ -114,9 +114,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2027-01-01T08:26:32.655Z",
-    "sampled": 36,
-    "browserSampled": 31,
+    "checkedAt": "2027-01-01T17:29:31.687Z",
+    "sampled": 40,
+    "browserSampled": 35,
     "published": 56,
     "unavailable": [
       {
@@ -207,39 +207,10 @@
     ],
     "unverified": [
       {
-        "name": "Film Cafe",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "Pro Cinema",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
-        "name": "AMC",
-        "country": "RO",
-        "reasons": [
-          "timeout"
-        ]
-      },
-      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "http-403"
-        ]
-      },
-      {
-        "name": "Diva",
-        "country": "RO",
-        "reasons": [
-          "http-403",
-          "timeout"
         ]
       },
       {
@@ -433,7 +404,8 @@
       },
       {
         "country": "ES",
-        "name": "La 1"
+        "name": "La 1",
+        "verification": "unverified"
       },
       {
         "country": "ES",
@@ -442,7 +414,8 @@
       },
       {
         "country": "ES",
-        "name": "La 2"
+        "name": "La 2",
+        "verification": "unverified"
       },
       {
         "country": "ES",
