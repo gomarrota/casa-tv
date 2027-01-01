@@ -41,12 +41,12 @@
     {
       "id": "extra-nexus-ro",
       "state": "fresh",
-      "count": 275
+      "count": 277
     },
     {
       "id": "extra-nexus-es",
       "state": "fresh",
-      "count": 338
+      "count": 339
     },
     {
       "id": "extra-duck-ro",
@@ -114,9 +114,9 @@
     }
   },
   "playback": {
-    "checkedAt": "2027-01-01T17:29:31.687Z",
-    "sampled": 40,
-    "browserSampled": 35,
+    "checkedAt": "2027-01-01T23:43:00.135Z",
+    "sampled": 35,
+    "browserSampled": 30,
     "published": 56,
     "unavailable": [
       {
@@ -207,10 +207,39 @@
     ],
     "unverified": [
       {
+        "name": "Film Cafe",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "Pro Cinema",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
+        "name": "AMC",
+        "country": "RO",
+        "reasons": [
+          "timeout"
+        ]
+      },
+      {
         "name": "Prima TV",
         "country": "RO",
         "reasons": [
           "http-403"
+        ]
+      },
+      {
+        "name": "Diva",
+        "country": "RO",
+        "reasons": [
+          "http-403",
+          "timeout"
         ]
       },
       {
@@ -233,6 +262,14 @@
         "country": "RO",
         "reasons": [
           "timeout"
+        ]
+      },
+      {
+        "name": "DigiSport 2",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "http-403"
         ]
       },
       {
