@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "romania": 34,
   "spain": 22,
   "sources": [
@@ -16,7 +16,7 @@
     {
       "id": "romania",
       "state": "fresh",
-      "count": 281
+      "count": 248
     },
     {
       "id": "spain",
@@ -51,7 +51,7 @@
     {
       "id": "extra-duck-ro",
       "state": "fresh",
-      "count": 222
+      "count": 211
     },
     {
       "id": "extra-duck-es",
@@ -114,7 +114,7 @@
     }
   },
   "playback": {
-    "checkedAt": "2027-01-01T23:43:00.135Z",
+    "checkedAt": "2027-01-02T06:27:11.734Z",
     "sampled": 35,
     "browserSampled": 30,
     "published": 56,
@@ -207,6 +207,14 @@
     ],
     "unverified": [
       {
+        "name": "DigiSport 1",
+        "country": "RO",
+        "reasons": [
+          "timeout",
+          "http-403"
+        ]
+      },
+      {
         "name": "Film Cafe",
         "country": "RO",
         "reasons": [
@@ -238,8 +246,8 @@
         "name": "Diva",
         "country": "RO",
         "reasons": [
-          "http-403",
-          "timeout"
+          "timeout",
+          "http-403"
         ]
       },
       {
@@ -262,14 +270,6 @@
         "country": "RO",
         "reasons": [
           "timeout"
-        ]
-      },
-      {
-        "name": "DigiSport 2",
-        "country": "RO",
-        "reasons": [
-          "timeout",
-          "http-403"
         ]
       },
       {
